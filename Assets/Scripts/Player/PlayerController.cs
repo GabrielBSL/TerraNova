@@ -1,14 +1,16 @@
 using TNova.Cam;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace TNova.Player
 {
     public class PlayerController : MonoBehaviour
     {
+        [Header("Transforms")]
         [SerializeField] private Transform centerPoint;
         [SerializeField] private Transform cameraFocusPoint;
 
-        public bool IsFacingRight { get; private set; } = true;
+        public bool _isFacingRight = true;
 
         private void Start()
         {
@@ -34,6 +36,14 @@ namespace TNova.Player
         public Vector2 GetCameraFocusPointPosition()
         {
             return cameraFocusPoint.position;
+        }
+        public void SetIsFacingRight(bool facingRight)
+        {
+            _isFacingRight = facingRight;
+        }
+        public bool GetIsFacingright()
+        {
+            return _isFacingRight;
         }
     }
 }

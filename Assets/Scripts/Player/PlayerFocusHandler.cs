@@ -36,6 +36,7 @@ namespace TNova.Player
         {
             if (MainCameraHandler.Singleton == null)
             {
+                Debug.LogWarning("The Main Camera Handler Singleton is null");
                 return;
             }
 
