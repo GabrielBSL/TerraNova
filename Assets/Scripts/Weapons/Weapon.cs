@@ -9,8 +9,8 @@ namespace TNova.Weapons
         [SerializeField] protected Transform rightGrip;
         [SerializeField] protected Transform projectileSpawnPoint;
 
-        protected bool isActive = false;
-        public bool HandlerFacingRight { get; set; }
+        protected bool isEngaged = false;
+        public bool HandlerFacingRight { get; set; } = true;
 
         protected virtual void OnDrawGizmos()
         {
@@ -18,9 +18,9 @@ namespace TNova.Weapons
             Gizmos.DrawSphere(transform.position, .1f);
         }
 
-        public void SetWeaponActivation(bool toActivate)
+        public void SetWeaponEngagement(bool toEngage)
         {
-            isActive = toActivate;
+            isEngaged = toEngage;
         }
 
         public Vector2 GetLeftGripPosition() => leftGrip.position;

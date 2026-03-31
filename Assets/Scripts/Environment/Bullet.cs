@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using UnityEngine;
 
 namespace TNova.Environment
@@ -5,11 +7,86 @@ namespace TNova.Environment
     [RequireComponent(typeof(Rigidbody2D))]
     public class Bullet : MonoBehaviour
     {
-        public float Damage {get; set;}
+        [Header("Graphics")]
+        [SerializeField] private LineRenderer bulletTrail;
+        [SerializeField] [Range(1, 10)] private int trailNodes = 3;
+        [SerializeField] private GameObject bulletSprite;
+
+        public float Damage { get; set; }
+        public float MaxLifetime { get; set; } = 3;
+
+        private int _initalizedTrailNodes;
+        private Rigidbody2D _rb2d;
+
+        private bool _targetHit;
+
+        private void Awake()
+        {
+            TryGetComponent(out _rb2d);
+
+            //Create line renderer nodes, also use _initilizedTrailNodes to avoid out of range exception in case 'trailNodes' is changed after initialization
+            _initalizedTrailNodes = trailNodes + 1;
+            bulletTrail.positionCount = _initalizedTrailNodes;
+        }
+
+        private void OnEnable()
+        {
+            _targetHit = false;
+            _rb2d.bodyType = RigidbodyType2D.Dynamic;
+            bulletSprite.SetActive(true);
+
+            //Set all nodes to initial position
+            for (int i = 0; i < _initalizedTrailNodes; i++)
+            {
+                bulletTrail.SetPosition(i, transform.position);
+            }
+        }
+
+        private void Update()
+        {
+            SetTrailPosition();
+        }
+
+        private void SetTrailPosition()
+        {
+            //All nodes get the position of the following node
+            for(int i = _initalizedTrailNodes - 1; i > 0; i--)
+            {
+                bulletTrail.SetPosition(i, bulletTrail.GetPosition(i - 1));
+            }
+
+            bulletTrail.SetPosition(0, transform.position);
+        }
+
+        public void ApplyForce(float forceToApply)
+        {
+            _rb2d.AddForce(transform.up * forceToApply, ForceMode2D.Impulse);
+        }
 
         private void OnCollisionEnter2D(Collision2D collision)
         {
-            
+            if (_targetHit)
+            {
+                return;
+            }
+
+            _targetHit = true;
+            StartCoroutine(StartDeactivationSequence());
+        }
+
+        private IEnumerator StartDeactivationSequence()
+        {
+            _rb2d.bodyType = RigidbodyType2D.Kinematic;
+            _rb2d.linearVelocity = Vector3.zero;
+            bulletSprite.SetActive(false);
+
+            //Wait for all the trail points to catch up
+            for (int i = 0; i < _initalizedTrailNodes; i++)
+            {
+                yield return null;
+            }
+
+            gameObject.SetActive(false);
         }
     }
 }

@@ -27,7 +27,14 @@ namespace TNova.Utils.Objects
 
         private static GameObject _poolParent;
 
-        //Create the queue, instantate the passed object, save the instantiated object and returns the requested component T (Private)
+        /// <summary>
+        /// Create the queue if there isn't one, instantate the passed object, save the instantiated object and returns the requested component T (Private)
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="prefabToPool"></param>
+        /// <param name="position"></param>
+        /// <param name="caller"></param>
+        /// <returns></returns>
         public static T Queue<T>(GameObject prefabToPool, Vector3 position, Component caller) where T : Component
         {
             (Component, GameObject) key = (caller, prefabToPool);
@@ -58,7 +65,14 @@ namespace TNova.Utils.Objects
             return componentBehavior;
         }
 
-        //Create the queue, instantate the passed object, save the instantiated object and returns the requested component T (Public)
+        /// <summary>
+        /// Create the queue if there isn't one, instantate the passed object, save the instantiated object and returns the requested component T (Public)
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="prefabToPool"></param>
+        /// <param name="position"></param>
+        /// <param name="key"></param>
+        /// <returns></returns>
         public static T Queue<T>(GameObject prefabToPool, Vector3 position, PoolKey key) where T : Component
         {
             if (!_publicQueue.ContainsKey((prefabToPool, key)))
@@ -87,7 +101,14 @@ namespace TNova.Utils.Objects
             return componentBehavior;
         }
 
-        //Create the stack, instantate the passed object, save the instantiated object and returns the requested component T (Private)
+        /// <summary>
+        /// Create the stack if there isn't one, instantate the passed object, save the instantiated object and returns the requested component T (Private)
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="prefabToPool"></param>
+        /// <param name="position"></param>
+        /// <param name="caller"></param>
+        /// <returns></returns>
         public static T Stack<T>(GameObject prefabToPool, Vector3 position, Component caller) where T : Component
         {
             (Component, GameObject) key = (caller, prefabToPool);
@@ -118,7 +139,14 @@ namespace TNova.Utils.Objects
             return componentBehavior;
         }
 
-        //Create the stack, instantate the passed object, save the instantiated object and returns the requested component T (Public)
+        /// <summary>
+        /// Create the stack if there isn't one, instantate the passed object, save the instantiated object and returns the requested component T (Public)
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="prefabToPool"></param>
+        /// <param name="position"></param>
+        /// <param name="key"></param>
+        /// <returns></returns>
         public static T Stack<T>(GameObject prefabToPool, Vector3 position, PoolKey key) where T : Component
         {
             if (!_publicStack.ContainsKey((prefabToPool, key)))
@@ -246,7 +274,9 @@ namespace TNova.Utils.Objects
             poolingObject.transform.parent = _poolParent.transform;
         }
 
-        //Clear all lists in case of missing parent reference
+        /// <summary>
+        /// Clear all lists in case of missing parent reference
+        /// </summary>
         public static void ClearReferences()
         {
             _privateStack.Clear();

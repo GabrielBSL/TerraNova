@@ -87,7 +87,7 @@ namespace TNova.Player
 
         private void ShootCurrentWeapon()
         {
-            _currentEquipedWeapon.SetWeaponActivation(_shootButtonPressed);
+            _currentEquipedWeapon.SetWeaponEngagement(_shootButtonPressed);
         }
     }
 }
