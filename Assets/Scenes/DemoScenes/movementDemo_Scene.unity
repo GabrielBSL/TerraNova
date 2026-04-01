@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 9546156}
   - component: {fileID: 9546158}
   - component: {fileID: 9546157}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Square (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -361,7 +361,7 @@ GameObject:
   - component: {fileID: 248685521}
   - component: {fileID: 248685523}
   - component: {fileID: 248685522}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Square (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -620,7 +620,7 @@ GameObject:
   - component: {fileID: 416622979}
   - component: {fileID: 416622981}
   - component: {fileID: 416622980}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Square (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1012,7 +1012,7 @@ GameObject:
   - component: {fileID: 649838978}
   - component: {fileID: 649838980}
   - component: {fileID: 649838979}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Square
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1150,7 +1150,7 @@ GameObject:
   - component: {fileID: 710379713}
   - component: {fileID: 710379715}
   - component: {fileID: 710379714}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Square (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1288,7 +1288,7 @@ GameObject:
   - component: {fileID: 722500154}
   - component: {fileID: 722500156}
   - component: {fileID: 722500155}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Square
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2238,7 +2238,7 @@ MonoBehaviour:
   rightGrip: {fileID: 164399041}
   projectileSpawnPoint: {fileID: 111619060}
   weaponType: 2
-  weaponCadence: 0.3
+  weaponCadence: 0.1
   magazineSize: 15
   reloadDuration: 2
   projectile: {fileID: 4446720297350245565, guid: f0b5f37ea31fbfa49be92fc972a608fa, type: 3}
@@ -2793,7 +2793,7 @@ Transform:
   m_GameObject: {fileID: 8617345262751839184}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.77587175, w: -0.6308907}
-  m_LocalPosition: {x: -0.69289595, y: 0.3410606, z: 0}
+  m_LocalPosition: {x: -0.6928959, y: 0.3410606, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3545,9 +3545,28 @@ MonoBehaviour:
       m_Action: Fly
       m_Flags: 0
     m_Flags: 0
-  maxSpeed: 25
-  acceleration: 6
-  deacceleration: 20
+  maxHorizontalGroundSpeed: 25
+  maxHorizontalAirSpeed: 20
+  horizontalAcceleration: 10
+  horizontalDeacceleration: 20
+  maxAscendingSpeed: 20
+  maxDescendingSpeed: 60
+  verticalAcceleration: 3
+  verticalImpulseFromGround: 30
+  ascendingGravityForce: 5
+  descendingGravityForce: 10
+  verticalGasMax: 999999
+  verticalGasDepletion: 25
+  verticalGasRechargeDelay: 0.5
+  verticalGasRechargeOnAir: 25
+  verticalGasRechargeOnGround: 100
+  groundLayerMask:
+    serializedVersion: 2
+    m_Bits: 8
+  groundDetectionSize: {x: 0.9, y: 0.01}
+  groundDetectionYOffset: -3.25
+  enableGizmos: 1
+  showGroundDetectionGizmo: 1
 --- !u!114 &7863738492554286655
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3563,7 +3582,7 @@ MonoBehaviour:
   distanceBiasX: 0.4
   distanceBiasY: 0.3
   maxDistanceFromPlayer: {x: 25, y: 10}
-  enableGizmos: 0
+  enableGizmos: 1
   showCameraFocusPointPosition: 1
   showCameraBorders: 1
 --- !u!61 &7863738492554286656
@@ -3600,7 +3619,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.011331558, y: 3.1111095}
+  m_Offset: {x: -0.00020825863, y: 3.1111095}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -3610,7 +3629,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.8742049, y: 5.71409}
+  m_Size: {x: 0.8972845, y: 5.71409}
   m_EdgeRadius: 0
 --- !u!50 &7863738492554286657
 Rigidbody2D:

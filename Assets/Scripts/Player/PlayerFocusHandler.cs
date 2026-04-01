@@ -1,5 +1,6 @@
 using System;
 using TNova.Cam;
+using TNova.Utils.Graphics;
 using UnityEngine;
 
 namespace TNova.Player
@@ -63,18 +64,8 @@ namespace TNova.Player
 
             if (showCameraBorders)
             {
-                
-                Vector2 center = controllerGizmo.GetCenter();
-                Vector2 downLeft = center + Vector2.Scale(maxDistanceFromPlayer, new Vector2(-1, -1));
-                Vector2 downRight = center + Vector2.Scale(maxDistanceFromPlayer, new Vector2(1, -1));
-                Vector2 upLeft = center + Vector2.Scale(maxDistanceFromPlayer, new Vector2(-1, 1));
-                Vector2 upRight = center + maxDistanceFromPlayer;
-
-                Gizmos.color = Color.red;
-                Gizmos.DrawLine(upLeft, upRight);
-                Gizmos.DrawLine(upRight, downRight);
-                Gizmos.DrawLine(downRight, downLeft);
-                Gizmos.DrawLine(downLeft, upLeft);
+                //maxDistanceFromPlayer is multiplied because it describe the distance from center to left, center to right right, to top and to bottom
+                Drawer2D.DrawBox(controllerGizmo.GetCenter(), maxDistanceFromPlayer * 2, Color.red);
             }
 
             if (Application.isPlaying && showCameraFocusPointPosition)

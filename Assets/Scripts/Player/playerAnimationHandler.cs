@@ -24,6 +24,7 @@ namespace TNova.Player
         private readonly string _horizontalAnimVariable = "horizontalVelocity";
         private readonly string _verticalAnimVariable = "verticalVelocity";
         private readonly string _walkingAnimationMultiplier = "walkingAnimMulti";
+        private readonly string _facingRightAnimVariable = "facingRight";
 
         private PlayerController _controller;
         private Rigidbody2D _rb2d;
@@ -90,13 +91,17 @@ namespace TNova.Player
 
         private void SetAnimatorVariables()
         {
-            //walking animation is the same regardless if player is walking left or right, that's why mathf.abs is used
-            _animator.SetFloat(_horizontalAnimVariable, Mathf.Abs(_rb2d.linearVelocityX));
+            _animator.SetFloat(_horizontalAnimVariable, _rb2d.linearVelocityX);
             _animator.SetFloat(_verticalAnimVariable, _rb2d.linearVelocityY);
-
+            _animator.SetBool(_facingRightAnimVariable, _controller.GetIsFacingright());
             
-            float walkingMulti = 1;
+            //If absolute velocity is less than .1f, the rest of the function is ignored
+            if(Mathf.Abs(_rb2d.linearVelocityX) - .1f < 0)
+            {
+                return;
+            }
 
+            float walkingMulti = 1;
             //Verify if player is walking backwards and setting the walking animation multiplier
             if ((_controller.GetIsFacingright() && _rb2d.linearVelocityX < -.1f) || (!_controller.GetIsFacingright() && _rb2d.linearVelocityX > .1f)) 
             { 

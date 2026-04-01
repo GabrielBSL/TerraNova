@@ -44,8 +44,12 @@ namespace TNova.Utils.Objects
                 _privateQueue[key] = new Queue<GameObject>();
             }
 
-            GameObject queueObject;
+            /*
+             *  This piece of code doesn't work and I don't know why
+                GameObject firstInactive = _privateQueue[key].FirstOrDefault(queueObj => !queueObj.activeSelf);
+             */
 
+            GameObject queueObject;
             if (_privateQueue[key].Count == 0 || _privateQueue[key].Peek().activeInHierarchy)
             {
                 queueObject = Object.Instantiate(key.Item2);

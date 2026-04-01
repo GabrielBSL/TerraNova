@@ -19,6 +19,7 @@ namespace TNova.Environment
         private Rigidbody2D _rb2d;
 
         private bool _targetHit;
+        private Coroutine _lifetimeCoroutine;
 
         private void Awake()
         {
@@ -40,11 +41,19 @@ namespace TNova.Environment
             {
                 bulletTrail.SetPosition(i, transform.position);
             }
+
+            _lifetimeCoroutine = StartCoroutine(DeactivateBulletOnTime());
         }
 
         private void Update()
         {
             SetTrailPosition();
+        }
+
+        private IEnumerator DeactivateBulletOnTime()
+        {
+            yield return new WaitForSeconds(MaxLifetime);
+            gameObject.SetActive(false);
         }
 
         private void SetTrailPosition()
@@ -76,6 +85,8 @@ namespace TNova.Environment
 
         private IEnumerator StartDeactivationSequence()
         {
+            StopCoroutine(_lifetimeCoroutine);
+
             _rb2d.bodyType = RigidbodyType2D.Kinematic;
             _rb2d.linearVelocity = Vector3.zero;
             bulletSprite.SetActive(false);
