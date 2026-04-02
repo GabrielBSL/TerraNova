@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TNova.Utils.Graphics
+namespace TNova.Gameplay.Utils.Graphics
 {
     /// <summary>
     /// Gizmo draw helper, draw complex shapes with just a couple entries

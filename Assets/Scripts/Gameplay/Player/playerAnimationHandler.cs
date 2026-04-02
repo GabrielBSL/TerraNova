@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace TNova.Player
+namespace TNova.Gameplay.Player
 {
     [RequireComponent(typeof(PlayerController))]
     [RequireComponent(typeof(Rigidbody2D))]

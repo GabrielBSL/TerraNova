@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TNova.Weapons
+namespace TNova.Gameplay.Weapons
 {
     public class Weapon : MonoBehaviour
     {

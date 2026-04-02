@@ -1,9 +1,9 @@
 using System;
-using TNova.Cam;
-using TNova.Utils.Graphics;
+using TNova.Gameplay.Cam;
+using TNova.Gameplay.Utils.Graphics;
 using UnityEngine;
 
-namespace TNova.Player
+namespace TNova.Gameplay.Player
 {
     [RequireComponent(typeof(PlayerController))]
     public class PlayerFocusHandler : MonoBehaviour

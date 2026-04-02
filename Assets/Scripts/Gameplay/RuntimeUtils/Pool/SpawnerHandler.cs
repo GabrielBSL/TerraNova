@@ -1,7 +1,7 @@
 using UnityEngine;
-using TNova.Utils.Objects.Internals;
+using TNova.Gameplay.Utils.Pool.Internals;
 
-namespace TNova.Utils.Objects
+namespace TNova.Utils.Pool
 {
     public static class SpawnerHandler
     {

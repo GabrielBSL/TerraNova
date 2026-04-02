@@ -2,7 +2,7 @@ using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace TNova.Cam
+namespace TNova.Gameplay.Cam
 {
     public class MainCameraHandler : MonoBehaviour
     {

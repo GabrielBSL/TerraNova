@@ -1,11 +1,11 @@
 using System;
 using TNova.Events;
-using TNova.Utils.Graphics;
+using TNova.Gameplay.Utils.Graphics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-namespace TNova.Player
+namespace TNova.Gameplay.Player
 {
     [RequireComponent(typeof(PlayerController))]
     [RequireComponent(typeof(Rigidbody2D))]

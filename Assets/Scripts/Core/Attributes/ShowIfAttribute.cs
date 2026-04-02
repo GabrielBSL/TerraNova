@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace TNova.Inspector
+namespace TNova.Core.Inspector
 {
     /// <summary>
     /// Shows or disables a field in the Inspector

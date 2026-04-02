@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-namespace TNova.Utils.Objects.Internals
+namespace TNova.Gameplay.Utils.Pool.Internals
 {
     public class SceneSpawner : MonoBehaviour
     {

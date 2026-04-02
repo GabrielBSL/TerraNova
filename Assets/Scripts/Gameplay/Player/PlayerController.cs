@@ -1,8 +1,8 @@
-using TNova.Cam;
+using TNova.Gameplay.Cam;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace TNova.Player
+namespace TNova.Gameplay.Player
 {
     //||
     public class PlayerController : MonoBehaviour

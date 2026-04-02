@@ -1,11 +1,11 @@
 using UnityEngine;
-using TNova.Utils.Math;
-using TNova.Environment;
-using TNova.Utils.Objects;
+using TNova.Gameplay.Utils.Math;
+using TNova.Gameplay.Environment;
+using TNova.Gameplay.Utils.Pool;
 using TNova.Events;
-using TNova.Inspector;
+using TNova.Core.Inspector;
 
-namespace TNova.Weapons
+namespace TNova.Gameplay.Weapons
 {
     public class ProjectileWeapon : Weapon
     {

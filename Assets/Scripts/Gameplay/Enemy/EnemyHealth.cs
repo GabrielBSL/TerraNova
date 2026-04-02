@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TNova.Enemy
+namespace TNova.Gameplay.Enemy
 {
     [RequireComponent(typeof(EnemyController))]
     public class EnemyHealth : MonoBehaviour, IHealth

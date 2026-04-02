@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TNova.Player
+namespace TNova.Gameplay.Player
 {
     [RequireComponent(typeof(PlayerController))]
     public class PlayerInventory : MonoBehaviour

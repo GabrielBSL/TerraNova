@@ -1,5 +1,5 @@
 using TMPro;
-using TNova.Cam;
+using TNova.Gameplay.Cam;
 using TNova.Events;
 using UnityEngine;
 using UnityEngine.UI;

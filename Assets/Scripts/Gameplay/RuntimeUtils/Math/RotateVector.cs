@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TNova.Utils.Math
+namespace TNova.Gameplay.Utils.Math
 {
     public static class RotateVector
     {

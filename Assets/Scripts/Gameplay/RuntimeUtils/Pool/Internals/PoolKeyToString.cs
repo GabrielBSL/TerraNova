@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TNova.Utils.Objects.Internals
+namespace TNova.Gameplay.Utils.Pool.Internals
 {
     public static class PoolKeyToString
     {

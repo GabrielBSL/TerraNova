@@ -1,4 +1,4 @@
-﻿using TNova.Inspector;
+﻿using TNova.Core.Inspector;
 using UnityEditor;
 using UnityEngine;
 

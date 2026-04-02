@@ -1,10 +1,10 @@
 using System;
-using TNova.Cam;
-using TNova.Weapons;
+using TNova.Gameplay.Cam;
+using TNova.Gameplay.Weapons;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace TNova.Player
+namespace TNova.Gameplay.Player
 {
     [RequireComponent(typeof(PlayerController))]
     public class PlayerWeaponHandler : MonoBehaviour
