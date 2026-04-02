@@ -13,13 +13,8 @@ namespace TNova.Weapons
         [SerializeField] protected Sprite crosshair;
 
         protected bool isEngaged = false;
+        protected bool isReloading = false;
         public bool HandlerFacingRight { get; set; } = true;
-
-        protected virtual void OnDrawGizmos()
-        {
-            Gizmos.color = Color.red;
-            Gizmos.DrawSphere(transform.position, .1f);
-        }
 
         public void SetWeaponEngagement(bool toEngage)
         {
@@ -28,5 +23,11 @@ namespace TNova.Weapons
 
         public Vector2 GetLeftGripPosition() => leftGrip.position;
         public Vector2 GetRightGripPosition() => rightGrip.position;
+
+        protected virtual void OnDrawGizmos()
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawSphere(transform.position, .1f);
+        }
     }
 }

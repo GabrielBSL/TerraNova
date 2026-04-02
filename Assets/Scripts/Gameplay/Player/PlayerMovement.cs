@@ -100,7 +100,7 @@ namespace TNova.Player
             ApplyHorizontalForce();
             ApplyVerticalForce();
 
-            GameEvents.RaisePlayerCurrentGasChanged(_currentVerticalGas);
+            GameEvents.RaisePlayerGasChanged(_currentVerticalGas);
         }
 
         private void ApplyHorizontalForce()

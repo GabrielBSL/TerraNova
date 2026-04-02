@@ -1,0 +1,16 @@
+{
+    "name": "TNova.Editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:c9cb3e181a767144bb906d74681f0a75"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

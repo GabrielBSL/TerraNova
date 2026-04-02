@@ -1,5 +1,5 @@
-using System;
 using TMPro;
+using TNova.Cam;
 using TNova.Events;
 using UnityEngine;
 using UnityEngine.UI;
@@ -16,27 +16,81 @@ namespace TNova.UI
 
         [Header("Crosshair")]
         [SerializeField] private Image crosshairImage;
+        [SerializeField] private Image crosshairHealthImage;
+        [SerializeField] private Image crosshairGasImage;
+        [SerializeField] private Image crosshairMagazineImage;
+
+        private float _playerMaxHealth;
+        private float _playerMaxGas;
+        private float _playerMaxMagazine;
+        private int _playerCurrentWeaponMagazineSize;
+
+        //To make so that every crosshair bar have their own space, each one gets one portion of the circle
+        private readonly float _crosshairHealthMaxFill = .5f;
+        private readonly float _crosshairGasMaxFill = .25f;
+        private readonly float _crosshairMagazineMaxFill = .25f;
 
         private void OnEnable()
         {
             GameEvents.PlayerMaxGasChanged += ReceivePlayerNewMaxGas;
-            GameEvents.PlayerCurrentGasChanged += UpdateGasSlider;
+            GameEvents.PlayerGasChanged += UpdateGasSlider;
+
+            GameEvents.WeaponActivated += receiveNewWeaponInfo;
+            GameEvents.WeaponMagazineChanged += ReceiveCurrentWeaponMagazine;
+            GameEvents.WeaponReloadPercentage += ReceiveWeaponReloadPercentage;
         }
         private void OnDisable()
         {
             GameEvents.PlayerMaxGasChanged -= ReceivePlayerNewMaxGas;
-            GameEvents.PlayerCurrentGasChanged -= UpdateGasSlider;
+            GameEvents.PlayerGasChanged -= UpdateGasSlider;
+
+            GameEvents.WeaponActivated -= receiveNewWeaponInfo;
+            GameEvents.WeaponMagazineChanged -= ReceiveCurrentWeaponMagazine;
+            GameEvents.WeaponReloadPercentage -= ReceiveWeaponReloadPercentage;
         }
 
+        private void Update()
+        {
+            SetCrosshairPosition();
+        }
+
+        private void SetCrosshairPosition()
+        {
+            crosshairImage.rectTransform.position = MainCameraHandler.Singleton.GetMouseUIPosition();
+        }
+
+        //Player events receiver functions
         private void ReceivePlayerNewMaxGas(float newMaxGas)
         {
             gasSlider.maxValue = newMaxGas;
+            _playerMaxGas = newMaxGas;
         }
         private void UpdateGasSlider(float newCurrentGas)
         {
             gasSlider.value = newCurrentGas;
             //Converts it into int to get only the whole part of the float
             playerGasText.text = ((int)newCurrentGas).ToString();
+
+            crosshairGasImage.fillAmount = (newCurrentGas / _playerMaxGas) * _crosshairGasMaxFill;
+        }
+
+        //Weapon events receiver functions
+        private void receiveNewWeaponInfo(Sprite weaponCrosshair, int magazineSize)
+        {
+            crosshairImage.sprite = weaponCrosshair;
+            _playerCurrentWeaponMagazineSize = magazineSize;
+        }
+        private void ReceiveCurrentWeaponMagazine(int currentMagazine)
+        {
+            float magazineSlideFill = ((float)currentMagazine / _playerCurrentWeaponMagazineSize) * _crosshairMagazineMaxFill;
+
+            crosshairMagazineImage.fillAmount = magazineSlideFill;
+            crosshairMagazineImage.color = Color.cyan;
+        }
+        private void ReceiveWeaponReloadPercentage(float currentPercentage)
+        {
+            crosshairMagazineImage.fillAmount = currentPercentage * _crosshairMagazineMaxFill;
+            crosshairMagazineImage.color = Color.darkGray;
         }
     }
 }
