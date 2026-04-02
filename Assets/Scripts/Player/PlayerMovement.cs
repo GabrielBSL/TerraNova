@@ -1,7 +1,9 @@
 using System;
+using TNova.Events;
 using TNova.Utils.Graphics;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 namespace TNova.Player
 {
@@ -24,7 +26,8 @@ namespace TNova.Player
         [Header("Vertical")]
         [SerializeField] private float maxAscendingSpeed = 20;
         [SerializeField] private float maxDescendingSpeed = 25;
-        [SerializeField] private float verticalAcceleration = 5;
+        [SerializeField] private float verticalAccelerationAscending = 5;
+        [SerializeField] private float verticalAccelerationDescending = 8;
         [SerializeField] private float verticalImpulseFromGround = 10;
         [SerializeField] private float ascendingGravityForce = 5;
         [SerializeField] private float descendingGravityForce = 10;
@@ -40,6 +43,9 @@ namespace TNova.Player
         [SerializeField] private LayerMask groundLayerMask;
         [SerializeField] private Vector2 groundDetectionSize = Vector2.one;
         [SerializeField] private float groundDetectionYOffset = 0;
+
+        [Header("Graphics")]
+        [SerializeField] private Slider gasSlider;
 
         [Header("Gizmos")]
         [SerializeField] private bool enableGizmos;
@@ -63,6 +69,8 @@ namespace TNova.Player
             flyAction.canceled += _ => ReadFlyInput(false);
 
             _currentVerticalGas = verticalGasMax;
+            gasSlider.maxValue = verticalGasMax;
+            gasSlider.gameObject.SetActive(false);
         }
 
         private void OnEnable()
@@ -76,11 +84,23 @@ namespace TNova.Player
             flyAction.Disable();
         }
 
+        private void Start()
+        {
+            GameEvents.RaisePlayerMaxGasChanged(verticalGasMax);
+        }
+
         private void Update()
         {
+            SetCurrentVerticalGas();
+        }
+
+        private void FixedUpdate()
+        {
+            DetectGround();
             ApplyHorizontalForce();
             ApplyVerticalForce();
-            DetectGround();
+
+            GameEvents.RaisePlayerCurrentGasChanged(_currentVerticalGas);
         }
 
         private void ApplyHorizontalForce()
@@ -103,14 +123,15 @@ namespace TNova.Player
 
         private void ApplyVerticalForce()
         {
-            SetCurrentVerticalGas();
-
             if (_flyButtonPressed && _currentVerticalGas > 0)
             {
+                //Depending on if the player is falling or not, different values of acceleration can be applied;
+                float accelerationToApply = _rb2d.linearVelocityY < 0 ? verticalAccelerationDescending : verticalAccelerationAscending;
+
                 //The bigger the difference between the current speed and the max speed, the greater the applied force will be
                 //A cap is applied to y velocity so that the player can feel some weight during flight
                 float speedDifference = maxAscendingSpeed - Mathf.Max(_rb2d.linearVelocityY, 0);
-                float velocityForce = speedDifference * verticalAcceleration;
+                float velocityForce = speedDifference * accelerationToApply;
 
                 _rb2d.AddForce(velocityForce * Vector2.up);
             }
@@ -125,11 +146,9 @@ namespace TNova.Player
             if (_onGround)
             {
                 _currentVerticalGas = Mathf.Min(_currentVerticalGas + Time.deltaTime * verticalGasRechargeOnGround, verticalGasMax);
-                return;
             }
-
             //if player is not on ground and the fly button is pressed
-            if(_flyButtonPressed)
+            else if(_flyButtonPressed)
             {
                 _currentVerticalGas = Mathf.Max(_currentVerticalGas - Time.deltaTime * verticalGasDepletion, 0);
 
@@ -137,15 +156,20 @@ namespace TNova.Player
                 {
                     ForceFlyInputRelease();
                 }
-                return;
+            }
+            else
+            {
+                //if player is not on ground and the fly button is released
+                _verticalGasDelayTimer = Mathf.Min(_verticalGasDelayTimer + Time.deltaTime, verticalGasRechargeDelay);
+                if (_verticalGasDelayTimer >= verticalGasRechargeDelay)
+                {
+                    _currentVerticalGas = Mathf.Min(_currentVerticalGas + Time.deltaTime * verticalGasRechargeOnAir, verticalGasMax);
+                }
             }
 
-            //if player is not on ground and the fly button is released
-            _verticalGasDelayTimer = Mathf.Min(_verticalGasDelayTimer + Time.deltaTime, verticalGasRechargeDelay);
-            if (_verticalGasDelayTimer >= verticalGasRechargeDelay)
-            {
-                _currentVerticalGas = Mathf.Min(_currentVerticalGas + Time.deltaTime * verticalGasRechargeOnAir, verticalGasMax);
-            }
+            //Update the gas slider and deactivate it if the player gas is full so it doesn't show up all the time
+            gasSlider.value = _currentVerticalGas;
+            gasSlider.gameObject.SetActive(!Mathf.Approximately(_currentVerticalGas, verticalGasMax));
         }
 
         //If player is out of gas while flying, it automatically changes its fly state;
@@ -161,17 +185,10 @@ namespace TNova.Player
             //Cast a physics box to detect if player is on ground
             Vector2 groundDetectionCenter = _controller.GetCenter() + new Vector2(0, groundDetectionYOffset);
             var hit = Physics2D.OverlapBox(groundDetectionCenter, groundDetectionSize, 0, groundLayerMask);
-            
+
             //Check the following conditions to see if the player is eligible to be on the state "on ground":
-                //Ground was detected; Player is not pressing the flying button; Player's vertical velocity is 0
-            if(hit && !_flyButtonPressed && Mathf.Approximately(_rb2d.linearVelocityY, 0))
-            {
-                _onGround = true;
-            }
-            else
-            {
-                _onGround = false;
-            }
+            //Ground was detected; Player is not pressing the flying button; Player's vertical velocity is 0
+            _onGround = hit && !_flyButtonPressed && Mathf.Approximately(_rb2d.linearVelocityY, 0);
         }
 
         private void ReadFlyInput(bool isPressed)

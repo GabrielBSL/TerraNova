@@ -9,6 +9,9 @@ namespace TNova.Weapons
         [SerializeField] protected Transform rightGrip;
         [SerializeField] protected Transform projectileSpawnPoint;
 
+        [Header("Graphics")]
+        [SerializeField] protected Sprite crosshair;
+
         protected bool isEngaged = false;
         public bool HandlerFacingRight { get; set; } = true;
 
