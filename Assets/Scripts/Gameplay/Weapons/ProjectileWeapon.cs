@@ -1,9 +1,9 @@
 using UnityEngine;
-using TNova.Gameplay.Utils.Math;
-using TNova.Gameplay.Environment;
-using TNova.Gameplay.Utils.Pool;
-using TNova.Events;
+using TNova.Core.Math;
+using TNova.Core.Pooling;
 using TNova.Core.Inspector;
+using TNova.Gameplay.Environment;
+using TNova.Events;
 
 namespace TNova.Gameplay.Weapons
 {
@@ -19,11 +19,12 @@ namespace TNova.Gameplay.Weapons
 
 
         [Header("Projectile properties")]
-        [SerializeField] private Bullet projectile;
+        [SerializeField] private ProjectileObjectType objectType;
+        [SerializeField] [ShowIf(nameof(objectType), ProjectileObjectType.gameobj)] private Bullet projectile;
+        [SerializeField] [ShowIf(nameof(objectType), ProjectileObjectType.gameobj)] private float projectileSpeed;
+        [SerializeField] [ShowIf(nameof(objectType), ProjectileObjectType.gameobj)] private float projectileLifetime;
         [SerializeField] private float maxAngleDeviation;
-        [SerializeField] private float projectileSpeed;
         [SerializeField] private float projectileDamage;
-        [SerializeField] private float projectileLifetime;
 
         [Header("Gizmos")]
         [SerializeField] private bool showAngleDeviation;
@@ -73,6 +74,12 @@ namespace TNova.Gameplay.Weapons
             }
         }
 
+        public override void ForceReload()
+        {
+            _currentMagazine = 0;
+            isReloading = true;
+        }
+
         //Instantiate a bullet and apply force in the direction its facing
         private void Shoot()
         {
@@ -91,7 +98,7 @@ namespace TNova.Gameplay.Weapons
 
             bullet.Damage = projectileDamage;
             bullet.MaxLifetime = projectileLifetime;
-            bullet.ApplyForce(projectileSpeed);
+            bullet.SetVelocity(projectileSpeed);
 
             _currentMagazine--;
             GameEvents.RaiseWeaponMagazineChanged(_currentMagazine);

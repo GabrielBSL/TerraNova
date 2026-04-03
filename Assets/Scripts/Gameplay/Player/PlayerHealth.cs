@@ -2,17 +2,9 @@ using UnityEngine;
 
 namespace TNova.Gameplay.Player
 {
-    [RequireComponent(typeof(PlayerController))]
-    public class PlayerHealth : MonoBehaviour, IHealth
+    public class PlayerHealth : MonoBehaviour, ITarget
     {
-        private PlayerController _controller;
-
-        private void Awake()
-        {
-            TryGetComponent(out _controller);
-        }
-
-        public void TakeDamage(float damage)
+        public void TakeHit(float damage)
         {
             throw new System.NotImplementedException();
         }

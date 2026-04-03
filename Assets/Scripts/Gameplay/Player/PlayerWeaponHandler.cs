@@ -6,13 +6,14 @@ using UnityEngine.InputSystem;
 
 namespace TNova.Gameplay.Player
 {
-    [RequireComponent(typeof(PlayerController))]
+    [RequireComponent(typeof(playerAnimationHandler))]
     public class PlayerWeaponHandler : MonoBehaviour
     {
-        private PlayerController _controller;
+        private playerAnimationHandler _animationHandler;
 
         [Header("Input Actions")]
         [SerializeField] private InputAction shootAction;
+        [SerializeField] private InputAction reloadAction;
 
         [Header("Transforms")]
         [SerializeField] private Transform leftArmTarget;
@@ -27,18 +28,22 @@ namespace TNova.Gameplay.Player
 
         private void Awake()
         {
-            TryGetComponent(out _controller);
+            TryGetComponent(out _animationHandler);
             shootAction.performed += _ => { _shootButtonPressed = true; };
             shootAction.canceled += _ => { _shootButtonPressed = false; };
+
+            reloadAction.performed += _ => ReloadWeapon();
         }
 
         private void OnEnable()
         {
             shootAction.Enable();
+            reloadAction.Enable();
         }
         private void OnDisable()
         {
             shootAction.Disable();
+            reloadAction.Disable(); 
         }
 
         private void Start()
@@ -52,6 +57,10 @@ namespace TNova.Gameplay.Player
             ShootCurrentWeapon();
         }
 
+        private void ReloadWeapon()
+        {
+            _currentEquipedWeapon.ForceReload();
+        }
         private void EquipWeapon(Weapon weaponToEquip)
         {
             _currentEquipedWeapon = weaponToEquip;
@@ -73,13 +82,13 @@ namespace TNova.Gameplay.Player
             float angle = Mathf.Atan2(aimDirection.y, aimDirection.x) * Mathf.Rad2Deg;
 
             //Rotate the weapon the other way around if the player x scale is inverted (facing left instead of right)
-            if (_controller.GetIsFacingright())
+            if (_animationHandler.IsFacingRight)
             {
                 angle += 180;
             }
 
             _currentEquipedWeapon.transform.rotation = Quaternion.Euler(0f, 0f, 180 + angle);
-            _currentEquipedWeapon.HandlerFacingRight = _controller.GetIsFacingright();
+            _currentEquipedWeapon.HandlerFacingRight = _animationHandler.IsFacingRight;
 
             leftArmTarget.position = _currentEquipedWeapon.GetLeftGripPosition();
             rightArmTarget.position = _currentEquipedWeapon.GetRightGripPosition();

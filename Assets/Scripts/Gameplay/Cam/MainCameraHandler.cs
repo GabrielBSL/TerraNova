@@ -26,9 +26,5 @@ namespace TNova.Gameplay.Cam
             Vector2 mouseUIPosition = Mouse.current.position.ReadValue();
             return _mainCamera.ScreenToWorldPoint(mouseUIPosition);
         }
-        public Vector2 GetMouseUIPosition()
-        {
-            return Mouse.current.position.ReadValue();
-        }
     }
 }

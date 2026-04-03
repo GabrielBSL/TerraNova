@@ -1,14 +1,15 @@
 using System;
 using TNova.Gameplay.Cam;
-using TNova.Gameplay.Utils.Graphics;
+using TNova.Core.Drawing;
 using UnityEngine;
 
 namespace TNova.Gameplay.Player
 {
-    [RequireComponent(typeof(PlayerController))]
     public class PlayerFocusHandler : MonoBehaviour
     {
         [Header("Camera Focus")]
+        [SerializeField] private Transform centerPoint;
+        [SerializeField] private Transform cameraFocusPoint;
         [SerializeField][Range(0f, 1f)] private float distanceBiasX;
         [SerializeField][Range(0f, 1f)] private float distanceBiasY;
         [SerializeField] private Vector2 maxDistanceFromPlayer;
@@ -18,11 +19,9 @@ namespace TNova.Gameplay.Player
         [SerializeField] private bool showCameraFocusPointPosition;
         [SerializeField] private bool showCameraBorders;
 
-        private PlayerController _controller;
-
         private void Awake()
         {
-            TryGetComponent(out _controller);
+            MainCameraHandler.Singleton?.Track(cameraFocusPoint);
         }
 
         private void Update()
@@ -44,13 +43,34 @@ namespace TNova.Gameplay.Player
             Vector2 mousePosition = MainCameraHandler.Singleton.GetMouseWorldPosition();
 
             //First it gets the distance from center to mouse, then multiply that distance by a bias and clamp the result between the limit bounds
-            float mouseDistanceX = mousePosition.x - _controller.GetCenter().x;
-            float finalXDistanceX = _controller.GetCenter().x + Mathf.Clamp(mouseDistanceX * distanceBiasX, -maxDistanceFromPlayer.x, maxDistanceFromPlayer.x);
+            float mouseDistanceX = mousePosition.x - centerPoint.position.x;
+            float finalXDistanceX = centerPoint.position.x + Mathf.Clamp(mouseDistanceX * distanceBiasX, -maxDistanceFromPlayer.x, maxDistanceFromPlayer.x);
 
-            float mouseDistanceY = mousePosition.y - _controller.GetCenter().y;
-            float finalXDistanceY = _controller.GetCenter().y + Mathf.Clamp(mouseDistanceY * distanceBiasY, -maxDistanceFromPlayer.y, maxDistanceFromPlayer.y); ;
+            float mouseDistanceY = mousePosition.y - centerPoint.position.y;
+            float finalXDistanceY = centerPoint.position.y + Mathf.Clamp(mouseDistanceY * distanceBiasY, -maxDistanceFromPlayer.y, maxDistanceFromPlayer.y); ;
 
-            _controller.SetCameraFocusPointPosition(new Vector2(finalXDistanceX, finalXDistanceY));
+            cameraFocusPoint.position = new Vector2(finalXDistanceX, finalXDistanceY);
+        }
+        
+        public Vector2 GetCameraFocusPointPosition()
+        {
+            if (cameraFocusPoint == null)
+            {
+                Debug.LogWarning("player center focus point not set");
+                return transform.position;
+            }
+
+            return cameraFocusPoint.position;
+        }
+        public Vector2 GetCenter()
+        {
+            if (centerPoint == null)
+            {
+                Debug.LogWarning("player center point not set");
+                return transform.position;
+            }
+
+            return centerPoint.position;
         }
 
         private void OnDrawGizmos()
@@ -59,19 +79,21 @@ namespace TNova.Gameplay.Player
             {
                 return;
             }
-
-            TryGetComponent(out PlayerController controllerGizmo);
+            if(centerPoint == null || cameraFocusPoint == null)
+            {
+                return;
+            }
 
             if (showCameraBorders)
             {
                 //maxDistanceFromPlayer is multiplied because it describe the distance from center to left, center to right right, to top and to bottom
-                Drawer2D.DrawBox(controllerGizmo.GetCenter(), maxDistanceFromPlayer * 2, Color.red);
+                Drawer2D.DrawBox(centerPoint.position, maxDistanceFromPlayer * 2, Color.red);
             }
 
             if (Application.isPlaying && showCameraFocusPointPosition)
             {
                 Gizmos.color = Color.yellow;
-                Gizmos.DrawWireSphere(controllerGizmo.GetCameraFocusPointPosition(), 1f);
+                Gizmos.DrawWireSphere(cameraFocusPoint.position, 1f);
             }
         }
     }

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace TNova.Gameplay.Player
 {
-    [RequireComponent(typeof(PlayerController))]
+    [RequireComponent(typeof(PlayerFocusHandler))]
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(Animator))]
     public class playerAnimationHandler : MonoBehaviour
@@ -20,19 +20,21 @@ namespace TNova.Gameplay.Player
         [Header("Gizmos")]
         [SerializeField] private bool showMaxtorsoAngle;
 
+        public bool IsFacingRight { get; private set; } = true;
+
         //Animator variables
         private readonly string _horizontalAnimVariable = "horizontalVelocity";
         private readonly string _verticalAnimVariable = "verticalVelocity";
         private readonly string _walkingAnimationMultiplier = "walkingAnimMulti";
         private readonly string _facingRightAnimVariable = "facingRight";
 
-        private PlayerController _controller;
+        private PlayerFocusHandler _focusHandler;
         private Rigidbody2D _rb2d;
         private Animator _animator;
 
         private void Awake()
         {
-            TryGetComponent(out _controller);
+            TryGetComponent(out _focusHandler);
             TryGetComponent(out _rb2d);
             TryGetComponent(out _animator);
         }
@@ -50,7 +52,7 @@ namespace TNova.Gameplay.Player
         private void SetTorsoAngle()
         {
             //Get the angle between the x axis and the vertice created by the player's center point and the camera focus point position
-            Vector2 focusDirection = _controller.GetCameraFocusPointPosition() - _controller.GetCenter();
+            Vector2 focusDirection = _focusHandler.GetCameraFocusPointPosition() - _focusHandler.GetCenter();
             float angle = Mathf.Atan2(focusDirection.y, focusDirection.x) * Mathf.Rad2Deg;
             float angleDeviation;
             
@@ -58,7 +60,7 @@ namespace TNova.Gameplay.Player
             //It is defined in a way that the torso will be totally erect (no rotation) if the following conditions are correct:
                 //the angle value is positive
                 //the smallest angle between the mouse to player center vector and the x axis is 45 degrees
-            if (_controller.GetIsFacingright())
+            if (IsFacingRight)
             {
                 angleDeviation = angle - 45;
             }
@@ -72,7 +74,7 @@ namespace TNova.Gameplay.Player
             }
 
             //Giving the current facing direction, if the mouse angle is greater than the established limit, the player will flip by multiplying his x scale by -1
-            if ((Mathf.Abs(angle) > maxTorsoAngle && _controller.GetIsFacingright()) || (Mathf.Abs(angle) < 180 - maxTorsoAngle && !_controller.GetIsFacingright()))
+            if ((Mathf.Abs(angle) > maxTorsoAngle && IsFacingRight) || (Mathf.Abs(angle) < 180 - maxTorsoAngle && !IsFacingRight))
             {
                 FlipPlayer();
             }
@@ -85,7 +87,7 @@ namespace TNova.Gameplay.Player
 
         private void FlipPlayer()
         {
-            _controller.SetIsFacingRight(!_controller.GetIsFacingright());
+            IsFacingRight = !IsFacingRight;
             transform.localScale = Vector3.Scale(transform.localScale, new Vector3(-1, 1, 1));
         }
 
@@ -93,7 +95,7 @@ namespace TNova.Gameplay.Player
         {
             _animator.SetFloat(_horizontalAnimVariable, _rb2d.linearVelocityX);
             _animator.SetFloat(_verticalAnimVariable, _rb2d.linearVelocityY);
-            _animator.SetBool(_facingRightAnimVariable, _controller.GetIsFacingright());
+            _animator.SetBool(_facingRightAnimVariable, IsFacingRight);
             
             //If absolute velocity is less than .1f, the rest of the function is ignored
             if(Mathf.Abs(_rb2d.linearVelocityX) - .1f < 0)
@@ -103,7 +105,7 @@ namespace TNova.Gameplay.Player
 
             float walkingMulti = 1;
             //Verify if player is walking backwards and setting the walking animation multiplier
-            if ((_controller.GetIsFacingright() && _rb2d.linearVelocityX < -.1f) || (!_controller.GetIsFacingright() && _rb2d.linearVelocityX > .1f)) 
+            if ((IsFacingRight && _rb2d.linearVelocityX < -.1f) || (!IsFacingRight && _rb2d.linearVelocityX > .1f)) 
             { 
                 walkingMulti = -1;
             }

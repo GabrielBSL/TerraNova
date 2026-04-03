@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace TNova.Gameplay.Utils.Pool.Internals
+namespace TNova.Core.Pooling.Internals
 {
     public class ScenePoolParent : MonoBehaviour
     {

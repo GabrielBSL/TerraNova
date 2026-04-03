@@ -1,4 +1,4 @@
-namespace TNova.Gameplay.Utils.Pool
+namespace TNova.Core.Pooling
 {
     public enum PoolKey
     {

@@ -16,6 +16,7 @@ namespace TNova.Gameplay.Weapons
         protected bool isReloading = false;
         public bool HandlerFacingRight { get; set; } = true;
 
+        public virtual void ForceReload() { }
         public void SetWeaponEngagement(bool toEngage)
         {
             isEngaged = toEngage;

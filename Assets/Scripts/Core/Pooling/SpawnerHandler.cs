@@ -1,5 +1,5 @@
 using UnityEngine;
-using TNova.Gameplay.Utils.Pool.Internals;
+using TNova.Core.Pooling.Internals;
 
 namespace TNova.Utils.Pool
 {

@@ -6,25 +6,25 @@ namespace TNova.Events
     public class GameEvents : MonoBehaviour
     {
         //Player related events
-        public static event Action<float> PlayerMaxHealthChanged;
-        public static event Action<float> PlayerHealthChanged;
-        public static event Action<float> PlayerMaxGasChanged;
-        public static event Action<float> PlayerGasChanged;
+        public static event Action<float> OnPlayerMaxHealthChanged;
+        public static event Action<float> OnPlayerHealthChanged;
+        public static event Action<float> OnPlayerMaxGasChanged;
+        public static event Action<float> OnPlayerGasChanged;
 
         //Weapon related events
-        public static event Action<Sprite, int> WeaponActivated;
-        public static event Action<int> WeaponMagazineChanged;
-        public static event Action<float> WeaponReloadPercentage;
+        public static event Action<Sprite, int> OnWeaponActivated;
+        public static event Action<int> OnWeaponMagazineChanged;
+        public static event Action<float> OnWeaponReloadPercentage;
 
         //Player related invokes
-        public static void RaisePlayerMaxHealthChanged(float maxHealth) => PlayerMaxHealthChanged?.Invoke(maxHealth);
-        public static void RaisePlayerHealthChanged(float currentHealth) => PlayerHealthChanged?.Invoke(currentHealth);
-        public static void RaisePlayerMaxGasChanged(float maxGas) => PlayerMaxGasChanged?.Invoke(maxGas);
-        public static void RaisePlayerGasChanged(float currentGas) => PlayerGasChanged?.Invoke(currentGas);
+        public static void RaisePlayerMaxHealthChanged(float maxHealth) => OnPlayerMaxHealthChanged?.Invoke(maxHealth);
+        public static void RaisePlayerHealthChanged(float currentHealth) => OnPlayerHealthChanged?.Invoke(currentHealth);
+        public static void RaisePlayerMaxGasChanged(float maxGas) => OnPlayerMaxGasChanged?.Invoke(maxGas);
+        public static void RaisePlayerGasChanged(float currentGas) => OnPlayerGasChanged?.Invoke(currentGas);
 
         //Weapon related invokes
-        public static void RaiseWeaponActivated(Sprite weaponCrosshair, int maxMagazine) => WeaponActivated?.Invoke(weaponCrosshair, maxMagazine);
-        public static void RaiseWeaponMagazineChanged(int currentMagazine) => WeaponMagazineChanged?.Invoke(currentMagazine);
-        public static void RaiseWeaponReloadPercentage(float reloadPercentage) => WeaponReloadPercentage?.Invoke(reloadPercentage);
+        public static void RaiseWeaponActivated(Sprite weaponCrosshair, int maxMagazine) => OnWeaponActivated?.Invoke(weaponCrosshair, maxMagazine);
+        public static void RaiseWeaponMagazineChanged(int currentMagazine) => OnWeaponMagazineChanged?.Invoke(currentMagazine);
+        public static void RaiseWeaponReloadPercentage(float reloadPercentage) => OnWeaponReloadPercentage?.Invoke(reloadPercentage);
     }
 }

@@ -33,7 +33,6 @@ namespace TNova.Gameplay.Environment
         private void OnEnable()
         {
             _targetHit = false;
-            _rb2d.bodyType = RigidbodyType2D.Dynamic;
             bulletSprite.SetActive(true);
 
             //Set all nodes to initial position
@@ -67,12 +66,12 @@ namespace TNova.Gameplay.Environment
             bulletTrail.SetPosition(0, transform.position);
         }
 
-        public void ApplyForce(float forceToApply)
+        public void SetVelocity(float newVelocity)
         {
-            _rb2d.AddForce(transform.up * forceToApply, ForceMode2D.Impulse);
+            _rb2d.linearVelocity = transform.up * newVelocity;
         }
 
-        private void OnCollisionEnter2D(Collision2D collision)
+        private void OnTriggerEnter2D(Collider2D collision)
         {
             if (_targetHit)
             {
@@ -80,14 +79,18 @@ namespace TNova.Gameplay.Environment
             }
 
             _targetHit = true;
-            StartCoroutine(StartDeactivationSequence());
+            if (collision.TryGetComponent(out ITarget validTarget))
+            {
+                validTarget.TakeHit(Damage);
+            }
+
+            StartCoroutine(DeactivationCoroutine());
         }
 
-        private IEnumerator StartDeactivationSequence()
+        private IEnumerator DeactivationCoroutine()
         {
             StopCoroutine(_lifetimeCoroutine);
 
-            _rb2d.bodyType = RigidbodyType2D.Kinematic;
             _rb2d.linearVelocity = Vector3.zero;
             bulletSprite.SetActive(false);
 

@@ -1,7 +1,7 @@
 using TMPro;
-using TNova.Gameplay.Cam;
 using TNova.Events;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace TNova.UI
@@ -32,21 +32,21 @@ namespace TNova.UI
 
         private void OnEnable()
         {
-            GameEvents.PlayerMaxGasChanged += ReceivePlayerNewMaxGas;
-            GameEvents.PlayerGasChanged += UpdateGasSlider;
+            GameEvents.OnPlayerMaxGasChanged += ReceivePlayerNewMaxGas;
+            GameEvents.OnPlayerGasChanged += UpdateGasSlider;
 
-            GameEvents.WeaponActivated += receiveNewWeaponInfo;
-            GameEvents.WeaponMagazineChanged += ReceiveCurrentWeaponMagazine;
-            GameEvents.WeaponReloadPercentage += ReceiveWeaponReloadPercentage;
+            GameEvents.OnWeaponActivated += receiveNewWeaponInfo;
+            GameEvents.OnWeaponMagazineChanged += ReceiveCurrentWeaponMagazine;
+            GameEvents.OnWeaponReloadPercentage += ReceiveWeaponReloadPercentage;
         }
         private void OnDisable()
         {
-            GameEvents.PlayerMaxGasChanged -= ReceivePlayerNewMaxGas;
-            GameEvents.PlayerGasChanged -= UpdateGasSlider;
+            GameEvents.OnPlayerMaxGasChanged -= ReceivePlayerNewMaxGas;
+            GameEvents.OnPlayerGasChanged -= UpdateGasSlider;
 
-            GameEvents.WeaponActivated -= receiveNewWeaponInfo;
-            GameEvents.WeaponMagazineChanged -= ReceiveCurrentWeaponMagazine;
-            GameEvents.WeaponReloadPercentage -= ReceiveWeaponReloadPercentage;
+            GameEvents.OnWeaponActivated -= receiveNewWeaponInfo;
+            GameEvents.OnWeaponMagazineChanged -= ReceiveCurrentWeaponMagazine;
+            GameEvents.OnWeaponReloadPercentage -= ReceiveWeaponReloadPercentage;
         }
 
         private void Update()
@@ -56,7 +56,7 @@ namespace TNova.UI
 
         private void SetCrosshairPosition()
         {
-            crosshairImage.rectTransform.position = MainCameraHandler.Singleton.GetMouseUIPosition();
+            crosshairImage.rectTransform.position = Mouse.current.position.ReadValue();
         }
 
         //Player events receiver functions

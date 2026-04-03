@@ -1,17 +1,16 @@
 using System;
 using TNova.Events;
-using TNova.Gameplay.Utils.Graphics;
+using TNova.Core.Drawing;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace TNova.Gameplay.Player
 {
-    [RequireComponent(typeof(PlayerController))]
     [RequireComponent(typeof(Rigidbody2D))]
     public class PlayerMovement : MonoBehaviour
     {
-        private PlayerController _controller;
+        private PlayerFocusHandler _focusHandler;
 
         [Header("Input Actions")]
         [SerializeField] private InputAction moveAction;
@@ -60,7 +59,7 @@ namespace TNova.Gameplay.Player
 
         private void Awake()
         {
-            TryGetComponent(out _controller);
+            TryGetComponent(out _focusHandler);
             TryGetComponent(out _rb2d);
 
             moveAction.performed += ctx => { _horizontalInputValue = ctx.ReadValue<float>(); };
@@ -183,7 +182,7 @@ namespace TNova.Gameplay.Player
         private void DetectGround()
         {
             //Cast a physics box to detect if player is on ground
-            Vector2 groundDetectionCenter = _controller.GetCenter() + new Vector2(0, groundDetectionYOffset);
+            Vector2 groundDetectionCenter = _focusHandler.GetCenter() + new Vector2(0, groundDetectionYOffset);
             var hit = Physics2D.OverlapBox(groundDetectionCenter, groundDetectionSize, 0, groundLayerMask);
 
             //Check the following conditions to see if the player is eligible to be on the state "on ground":
@@ -223,11 +222,11 @@ namespace TNova.Gameplay.Player
                 return;
             }
 
-            TryGetComponent(out PlayerController controllerGizmo);
+            TryGetComponent(out PlayerFocusHandler focusHandlerGizmo);
 
             if (showGroundDetectionGizmo)
             {
-                Vector2 groundDetectionCenter = controllerGizmo.GetCenter() + new Vector2(0, groundDetectionYOffset);
+                Vector2 groundDetectionCenter = focusHandlerGizmo.GetCenter() + new Vector2(0, groundDetectionYOffset);
 
                 Color detectionColor = _onGround ? Color.red : Color.yellow;
                 Drawer2D.DrawBox(groundDetectionCenter, groundDetectionSize, detectionColor);

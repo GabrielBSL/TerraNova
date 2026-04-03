@@ -2,10 +2,10 @@ using System;
 using System.Linq;
 using System.Collections.Generic;
 using UnityEngine;
-using TNova.Gameplay.Utils.Pool.Internals;
+using TNova.Core.Pooling.Internals;
 using Object = UnityEngine.Object;
 
-namespace TNova.Gameplay.Utils.Pool
+namespace TNova.Core.Pooling
 {
     //Util class to handle all object pooling in scene. Can be stack or queue and require the caller and the pooling object reference as key, it also allow dinamic grown
     public static class PoolingHandler
