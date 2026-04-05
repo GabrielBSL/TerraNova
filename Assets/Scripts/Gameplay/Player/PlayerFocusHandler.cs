@@ -87,7 +87,7 @@ namespace TNova.Gameplay.Player
             if (showCameraBorders)
             {
                 //maxDistanceFromPlayer is multiplied because it describe the distance from center to left, center to right right, to top and to bottom
-                Drawer2D.DrawBox(centerPoint.position, maxDistanceFromPlayer * 2, Color.red);
+                Drawer2D.GizmoDrawBox(centerPoint.position, maxDistanceFromPlayer * 2, Color.red);
             }
 
             if (Application.isPlaying && showCameraFocusPointPosition)

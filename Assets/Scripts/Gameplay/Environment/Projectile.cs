@@ -5,15 +5,16 @@ using UnityEngine;
 namespace TNova.Gameplay.Environment
 {
     [RequireComponent(typeof(Rigidbody2D))]
-    public class Bullet : MonoBehaviour
+    public class Projectile : MonoBehaviour
     {
         [Header("Graphics")]
-        [SerializeField] private LineRenderer bulletTrail;
+        [SerializeField] private LineRenderer projectileTrail;
         [SerializeField] [Range(1, 10)] private int trailNodes = 3;
-        [SerializeField] private GameObject bulletSprite;
+        [SerializeField] private GameObject projectileSprite;
 
-        public float Damage { get; set; }
-        public float MaxLifetime { get; set; } = 3;
+        public float Damage { get; set; } = 1;
+        public float MaxLifetime { get; set; } = 99;
+        public LayerMask ValidLayerMasks { get; set; }
 
         private int _initalizedTrailNodes;
         private Rigidbody2D _rb2d;
@@ -27,21 +28,26 @@ namespace TNova.Gameplay.Environment
 
             //Create line renderer nodes, also use _initilizedTrailNodes to avoid out of range exception in case 'trailNodes' is changed after initialization
             _initalizedTrailNodes = trailNodes + 1;
-            bulletTrail.positionCount = _initalizedTrailNodes;
+            projectileTrail.positionCount = _initalizedTrailNodes;
         }
 
         private void OnEnable()
         {
             _targetHit = false;
-            bulletSprite.SetActive(true);
+            projectileSprite.SetActive(true);
 
             //Set all nodes to initial position
             for (int i = 0; i < _initalizedTrailNodes; i++)
             {
-                bulletTrail.SetPosition(i, transform.position);
+                projectileTrail.SetPosition(i, transform.position);
             }
 
-            _lifetimeCoroutine = StartCoroutine(DeactivateBulletOnTime());
+            _lifetimeCoroutine = StartCoroutine(DeactivateProjectileOnTime());
+        }
+
+        private void Start()
+        {
+            
         }
 
         private void Update()
@@ -49,7 +55,7 @@ namespace TNova.Gameplay.Environment
             SetTrailPosition();
         }
 
-        private IEnumerator DeactivateBulletOnTime()
+        private IEnumerator DeactivateProjectileOnTime()
         {
             yield return new WaitForSeconds(MaxLifetime);
             gameObject.SetActive(false);
@@ -60,10 +66,10 @@ namespace TNova.Gameplay.Environment
             //All nodes get the position of the following node
             for(int i = _initalizedTrailNodes - 1; i > 0; i--)
             {
-                bulletTrail.SetPosition(i, bulletTrail.GetPosition(i - 1));
+                projectileTrail.SetPosition(i, projectileTrail.GetPosition(i - 1));
             }
 
-            bulletTrail.SetPosition(0, transform.position);
+            projectileTrail.SetPosition(0, transform.position);
         }
 
         public void SetVelocity(float newVelocity)
@@ -71,9 +77,15 @@ namespace TNova.Gameplay.Environment
             _rb2d.linearVelocity = transform.up * newVelocity;
         }
 
+        public void SetTargetLayerMasks(LayerMask newTargetLayerMasks)
+        {
+            ValidLayerMasks = newTargetLayerMasks;
+        }
+
         private void OnTriggerEnter2D(Collider2D collision)
         {
-            if (_targetHit)
+            //Check if projectile already hits something or if the collision has a valid layermaks
+            if (_targetHit || ((ValidLayerMasks.value & (1 << collision.gameObject.layer)) == 0))
             {
                 return;
             }
@@ -92,7 +104,7 @@ namespace TNova.Gameplay.Environment
             StopCoroutine(_lifetimeCoroutine);
 
             _rb2d.linearVelocity = Vector3.zero;
-            bulletSprite.SetActive(false);
+            projectileSprite.SetActive(false);
 
             //Wait for all the trail points to catch up
             for (int i = 0; i < _initalizedTrailNodes; i++)

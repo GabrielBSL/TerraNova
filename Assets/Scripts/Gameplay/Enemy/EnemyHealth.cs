@@ -3,14 +3,15 @@ using UnityEngine;
 
 namespace TNova.Gameplay.Enemy
 {
+    [RequireComponent(typeof(Rigidbody2D))]
     public class EnemyHealth : MonoBehaviour, ITarget
     {
-        [SerializeField] private float health;
+        [SerializeField] private float maxHealth;
 
         /// <summary>
         /// gives the percentage of health left
         /// </summary>
-        public Action<float> OnHealthChange;
+        public Action<float> OnDamageTake;
         public Action OnDeath;
 
         private float _currentHealth;
@@ -18,7 +19,7 @@ namespace TNova.Gameplay.Enemy
 
         private void Awake()
         {
-            _currentHealth = health;
+            _currentHealth = maxHealth;
         }
 
         public void TakeHit(float damage)
@@ -34,10 +35,11 @@ namespace TNova.Gameplay.Enemy
             {
                 _isDead = true;
                 OnDeath?.Invoke();
-                return;
             }
-
-            OnHealthChange?.Invoke(_currentHealth / health);
+            else
+            {
+                OnDamageTake?.Invoke(_currentHealth / maxHealth);
+            }
         }
     }
 }

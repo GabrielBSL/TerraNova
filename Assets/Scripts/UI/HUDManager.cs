@@ -33,7 +33,10 @@ namespace TNova.UI
         private void OnEnable()
         {
             GameEvents.OnPlayerMaxGasChanged += ReceivePlayerNewMaxGas;
-            GameEvents.OnPlayerGasChanged += UpdateGasSlider;
+            GameEvents.OnPlayerGasChanged += ReceivePlayerCurrentGas;
+            GameEvents.OnPlayerMaxHealthChanged += ReceivePlayerNewMaxHealth;
+            GameEvents.OnPlayerHealthChanged += ReceivePlayerCurrentHealth;
+
 
             GameEvents.OnWeaponActivated += receiveNewWeaponInfo;
             GameEvents.OnWeaponMagazineChanged += ReceiveCurrentWeaponMagazine;
@@ -42,7 +45,9 @@ namespace TNova.UI
         private void OnDisable()
         {
             GameEvents.OnPlayerMaxGasChanged -= ReceivePlayerNewMaxGas;
-            GameEvents.OnPlayerGasChanged -= UpdateGasSlider;
+            GameEvents.OnPlayerGasChanged -= ReceivePlayerCurrentGas;
+            GameEvents.OnPlayerMaxHealthChanged -= ReceivePlayerNewMaxHealth;
+            GameEvents.OnPlayerHealthChanged -= ReceivePlayerCurrentHealth;
 
             GameEvents.OnWeaponActivated -= receiveNewWeaponInfo;
             GameEvents.OnWeaponMagazineChanged -= ReceiveCurrentWeaponMagazine;
@@ -59,22 +64,37 @@ namespace TNova.UI
             crosshairImage.rectTransform.position = Mouse.current.position.ReadValue();
         }
 
+        //---------------------------------
         //Player events receiver functions
+        //---------------------------------
+        private void ReceivePlayerNewMaxHealth(float maxHealth)
+        {
+            healthSlider.maxValue = maxHealth;
+            _playerMaxHealth = maxHealth;
+        }
+        private void ReceivePlayerCurrentHealth(float currentHealth)
+        {
+            healthSlider.value = currentHealth;
+            //Converts it into int to get only the whole part of the float
+            playerHealthText.text = ((int)currentHealth).ToString();
+            crosshairHealthImage.fillAmount = (currentHealth / _playerMaxHealth) * _crosshairHealthMaxFill;
+        }
         private void ReceivePlayerNewMaxGas(float newMaxGas)
         {
             gasSlider.maxValue = newMaxGas;
             _playerMaxGas = newMaxGas;
         }
-        private void UpdateGasSlider(float newCurrentGas)
+        private void ReceivePlayerCurrentGas(float currentGas)
         {
-            gasSlider.value = newCurrentGas;
+            gasSlider.value = currentGas;
             //Converts it into int to get only the whole part of the float
-            playerGasText.text = ((int)newCurrentGas).ToString();
-
-            crosshairGasImage.fillAmount = (newCurrentGas / _playerMaxGas) * _crosshairGasMaxFill;
+            playerGasText.text = ((int)currentGas).ToString();
+            crosshairGasImage.fillAmount = (currentGas / _playerMaxGas) * _crosshairGasMaxFill;
         }
 
+        //---------------------------------
         //Weapon events receiver functions
+        //---------------------------------
         private void receiveNewWeaponInfo(Sprite weaponCrosshair, int magazineSize)
         {
             crosshairImage.sprite = weaponCrosshair;

@@ -6,7 +6,7 @@ namespace TNova.Gameplay.Enemy
     [RequireComponent(typeof(EnemyHealth))]
     public class EnemyGraphics : MonoBehaviour
     {
-        [SerializeField] private SpriteRenderer renderer;
+        [SerializeField] private SpriteRenderer enemyRenderer;
 
         [Header("Hit Effect")]
         [SerializeField] private Gradient blinkingGradient;
@@ -24,11 +24,11 @@ namespace TNova.Gameplay.Enemy
 
         private void OnEnable()
         {
-            _health.OnHealthChange += ReceivePlayerHealthPercentage;
+            _health.OnDamageTake += ReceivePlayerHealthPercentage;
         }
         private void OnDisable()
         {
-            _health.OnHealthChange -= ReceivePlayerHealthPercentage;
+            _health.OnDamageTake -= ReceivePlayerHealthPercentage;
         }
 
         private void ReceivePlayerHealthPercentage(float percentage)
@@ -41,12 +41,14 @@ namespace TNova.Gameplay.Enemy
             StartCoroutine(BlinkEffectCoroutine(percentage));
         }
 
+        //Get the renderer blinking material and applies the blinking effect for a short period of time
+        //Depending of the percentage of the health left, a different position on the gradient will be picked as the blinking color
         private IEnumerator BlinkEffectCoroutine(float percentage)
         {
             _blinking = true;
             float blinkTimer = blinkDecaySpeed;
 
-            renderer.GetPropertyBlock(_propertyBlock);
+            enemyRenderer.GetPropertyBlock(_propertyBlock);
             _propertyBlock.SetFloat("BlinkColor", 1 - percentage);
 
             while (blinkTimer > 0)
@@ -54,7 +56,7 @@ namespace TNova.Gameplay.Enemy
                 yield return null;
                 blinkTimer -= Time.deltaTime;
 
-                renderer.GetPropertyBlock(_propertyBlock);
+                enemyRenderer.GetPropertyBlock(_propertyBlock);
                 _propertyBlock.SetFloat("BlinkFactor", Mathf.Max(blinkTimer / blinkDecaySpeed, 0));
             }
             _blinking = false;

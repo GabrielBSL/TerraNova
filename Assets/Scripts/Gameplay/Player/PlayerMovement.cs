@@ -229,7 +229,7 @@ namespace TNova.Gameplay.Player
                 Vector2 groundDetectionCenter = focusHandlerGizmo.GetCenter() + new Vector2(0, groundDetectionYOffset);
 
                 Color detectionColor = _onGround ? Color.red : Color.yellow;
-                Drawer2D.DrawBox(groundDetectionCenter, groundDetectionSize, detectionColor);
+                Drawer2D.GizmoDrawBox(groundDetectionCenter, groundDetectionSize, detectionColor);
             }
         }
     }

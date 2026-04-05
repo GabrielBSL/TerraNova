@@ -10,6 +10,7 @@ namespace TNova.Events
         public static event Action<float> OnPlayerHealthChanged;
         public static event Action<float> OnPlayerMaxGasChanged;
         public static event Action<float> OnPlayerGasChanged;
+        public static event Action OnPlayerDeath;
 
         //Weapon related events
         public static event Action<Sprite, int> OnWeaponActivated;
@@ -21,6 +22,7 @@ namespace TNova.Events
         public static void RaisePlayerHealthChanged(float currentHealth) => OnPlayerHealthChanged?.Invoke(currentHealth);
         public static void RaisePlayerMaxGasChanged(float maxGas) => OnPlayerMaxGasChanged?.Invoke(maxGas);
         public static void RaisePlayerGasChanged(float currentGas) => OnPlayerGasChanged?.Invoke(currentGas);
+        public static void RaiseOnPlayerDeath() => OnPlayerDeath?.Invoke();
 
         //Weapon related invokes
         public static void RaiseWeaponActivated(Sprite weaponCrosshair, int maxMagazine) => OnWeaponActivated?.Invoke(weaponCrosshair, maxMagazine);
