@@ -8,8 +8,9 @@ namespace TNova.Gameplay.Player
     public class PlayerHealth : MonoBehaviour, ITarget
     {
         [SerializeField] private float maxHealth;
+        [SerializeField] private float invunerabilityDuration;
 
-        public Action<float> OnDamageTake;
+        public Action<float, float> OnDamageTake;
         public Action OnDeath;
 
         private float _currentHealth;
@@ -41,7 +42,7 @@ namespace TNova.Gameplay.Player
             }
             else
             {
-                OnDamageTake?.Invoke(_currentHealth / maxHealth);
+                OnDamageTake?.Invoke(_currentHealth / maxHealth, invunerabilityDuration);
                 GameEvents.RaisePlayerHealthChanged(_currentHealth);
             }
         }

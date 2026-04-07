@@ -8,8 +8,11 @@ namespace TNova.Core.Coroutines
     //Util class for tweens and callbacks
     internal class SceneCoroutineHandler: MonoBehaviour
     {
-        //List of "onEnd" actions in case it is required to execute an "onEnd" action when stopping a coroutine
-        private Dictionary<Coroutine, Action> onEndActionList = new Dictionary<Coroutine, Action>();
+        //Dictionary of "onEnd" actions in case it is required to execute an "onEnd" action when stopping a coroutine
+        private Dictionary<Coroutine, Action> _onEndActionDictionary = new Dictionary<Coroutine, Action>();
+
+        //Dictionary of CoroutineChains and their root coroutine
+        private Dictionary<CoroutineChain, Coroutine> _coroutineChainRoots = new Dictionary<CoroutineChain, Coroutine>();
 
         private void OnDisable()
         {
@@ -23,7 +26,7 @@ namespace TNova.Core.Coroutines
 
             if(onEnd != null)
             {
-                onEndActionList[newCoroutine] = onEnd;
+                _onEndActionDictionary[newCoroutine] = onEnd;
             }
 
             return newCoroutine;
@@ -36,20 +39,33 @@ namespace TNova.Core.Coroutines
 
             if (onEnd != null)
             {
-                onEndActionList[newCoroutine] = onEnd;
+                _onEndActionDictionary[newCoroutine] = onEnd;
             }
 
             return newCoroutine;
         }
 
         //Perform a single action x amount of times with y delay between each of them
-        internal Coroutine TimedAction(int actionCalls, float timeBetweenEachAction, Action repeatedAction, Action onEnd = null)
+        internal Coroutine RepeatActionXTime(int actionCalls, float timeBetweenEachAction, Action repeatedAction, Action onEnd)
         {
-            Coroutine newCoroutine = StartCoroutine(TimedActionCoroutine(actionCalls, timeBetweenEachAction, repeatedAction, onEnd));
+            Coroutine newCoroutine = StartCoroutine(RepeatActionTimesCoroutine(actionCalls, timeBetweenEachAction, repeatedAction, onEnd));
 
             if (onEnd != null)
             {
-                onEndActionList[newCoroutine] = onEnd;
+                _onEndActionDictionary[newCoroutine] = onEnd;
+            }
+
+            return newCoroutine;
+        }
+
+        //Perform a single action x amount of times with y delay between each of them
+        internal Coroutine RepeatActionForXDuration(float totalDuration, float timeBetweenEachAction, Action repeatedAction, Action onEnd)
+        {
+            Coroutine newCoroutine = StartCoroutine(RepeatActionForDurationCoroutine(totalDuration, timeBetweenEachAction, repeatedAction, onEnd));
+
+            if (onEnd != null)
+            {
+                _onEndActionDictionary[newCoroutine] = onEnd;
             }
 
             return newCoroutine;
@@ -59,9 +75,23 @@ namespace TNova.Core.Coroutines
         internal Coroutine CallbackReceiver(float duration, Action onEnd)
         {
             Coroutine newCoroutine = StartCoroutine(CallbackReceiverIEnumerator(duration, onEnd));
-            onEndActionList[newCoroutine] = onEnd;
+            _onEndActionDictionary[newCoroutine] = onEnd;
 
             return newCoroutine;
+        }
+
+        //Start playing chain of coroutines
+        internal void PlayChain(CoroutineChain chain)
+        {
+            chain.IsPlaying = true;
+            _coroutineChainRoots[chain] = StartCoroutine(PlayCoroutineChain(chain));
+        }
+
+        //Start playing chain of coroutines
+        internal void StopChain(CoroutineChain chain)
+        {
+            StopCoroutine(_coroutineChainRoots[chain]);
+            _coroutineChainRoots.Remove(chain);
         }
 
         //Stop a specific tween and execute its "onEnd" action
@@ -74,12 +104,13 @@ namespace TNova.Core.Coroutines
             StopCoroutine(coroutineToStop);
         }
 
+        //Invoke the "onEnd" actions of interrupted coroutines
         private void InvokeAndClearOnEnd(Coroutine coroutine)
         {
-            if (onEndActionList.TryGetValue(coroutine, out Action onEnd))
+            if (_onEndActionDictionary.TryGetValue(coroutine, out Action onEnd))
             {
                 onEnd?.Invoke();
-                onEndActionList.Remove(coroutine);
+                _onEndActionDictionary.Remove(coroutine);
             }
         }
 
@@ -139,7 +170,8 @@ namespace TNova.Core.Coroutines
             onEnd?.Invoke();
         }
 
-        private IEnumerator TimedActionCoroutine(int actionCalls, float timeBetweenEachAction, Action repeatedAction, Action onEnd)
+        //repeat an action a specified amount of times
+        private IEnumerator RepeatActionTimesCoroutine(int actionCalls, float timeBetweenEachAction, Action repeatedAction, Action onEnd)
         {
             int actionCounter = 0;
 
@@ -151,7 +183,22 @@ namespace TNova.Core.Coroutines
             }
 
             repeatedAction?.Invoke();
-            onEnd?.Invoke();    
+            onEnd?.Invoke();
+        }
+        
+        //repeat an action a specified amount of times
+        private IEnumerator RepeatActionForDurationCoroutine(float totalDuration, float timeBetweenEachAction, Action repeatedAction, Action onEnd)
+        {
+            float timePassed = 0;
+            while (timePassed < totalDuration)
+            {
+                repeatedAction?.Invoke();
+                yield return new WaitForSeconds(timeBetweenEachAction);
+                timePassed += timeBetweenEachAction;
+            }
+
+            repeatedAction?.Invoke();
+            onEnd?.Invoke();
         }
 
         //Wait for the passed time and call a callback
@@ -160,6 +207,20 @@ namespace TNova.Core.Coroutines
             yield return new WaitForSeconds(duration);
 
             onEnd?.Invoke();
+        }
+
+        //Plays a chain of coroutines in sequence on of another
+        private IEnumerator PlayCoroutineChain(CoroutineChain chain)
+        {
+            Func<Coroutine> nextCoroutine = chain.GetNext();
+
+            if(nextCoroutine == null)
+            {
+                yield break;
+            }
+
+            yield return nextCoroutine.Invoke();
+            yield return StartCoroutine(PlayCoroutineChain(chain));
         }
     }
 }

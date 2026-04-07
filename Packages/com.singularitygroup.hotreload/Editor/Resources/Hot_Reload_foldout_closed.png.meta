@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: f7b81e812e6bfcc45bacbc49c0a1629b
+guid: 31ff1e7ab1aab724da7d9d22671c445d
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -129,6 +129,6 @@ AssetOrigin:
   serializedVersion: 1
   productId: 254358
   packageName: Hot Reload | Edit Code Without Compiling
-  packageVersion: 1.13.19
+  packageVersion: 1.13.20
   assetPath: Packages/com.singularitygroup.hotreload/Editor/Resources/Hot_Reload_foldout_closed.png
-  uploadId: 889110
+  uploadId: 894188

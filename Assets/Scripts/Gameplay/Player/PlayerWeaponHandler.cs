@@ -6,10 +6,10 @@ using UnityEngine.InputSystem;
 
 namespace TNova.Gameplay.Player
 {
-    [RequireComponent(typeof(playerAnimationHandler))]
+    [RequireComponent(typeof(PlayerAnimationHandler))]
     public class PlayerWeaponHandler : MonoBehaviour
     {
-        private playerAnimationHandler _animationHandler;
+        private PlayerAnimationHandler _animationHandler;
 
         [Header("Input Actions")]
         [SerializeField] private InputAction shootAction;

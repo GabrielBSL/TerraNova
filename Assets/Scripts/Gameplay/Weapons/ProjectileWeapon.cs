@@ -22,14 +22,14 @@ namespace TNova.Gameplay.Weapons
 
 
         [Header("Projectile properties")]
-        [SerializeField] private ProjectileObjectType objectType;
-        [SerializeField] [ShowIf(nameof(objectType), ProjectileObjectType.gameobj)] private Projectile projectile;
-        [SerializeField] [ShowIf(nameof(objectType), ProjectileObjectType.gameobj)] private float projectileSpeed = 250;
-        [SerializeField] [ShowIf(nameof(objectType), ProjectileObjectType.gameobj)] private float projectileLifetime = 3;
-        [SerializeField] [ShowIf(nameof(objectType), ProjectileObjectType.hitscan)] private Material hitscanMaterial;
-        [SerializeField] [ShowIf(nameof(objectType), ProjectileObjectType.hitscan)] private float hitscanLenght = 150;
-        [SerializeField] [ShowIf(nameof(objectType), ProjectileObjectType.hitscan)] private float hitscanRendererWidth = .5f;
-        [SerializeField] [ShowIf(nameof(objectType), ProjectileObjectType.hitscan)] private float hitscanRendererDuration = .3f;
+        [SerializeField] private ProjectileObjectType projectileType;
+        [SerializeField] [ShowIf(nameof(projectileType), ProjectileObjectType.gameobj)] private Projectile projectile;
+        [SerializeField] [ShowIf(nameof(projectileType), ProjectileObjectType.gameobj)] private float projectileSpeed = 250;
+        [SerializeField] [ShowIf(nameof(projectileType), ProjectileObjectType.gameobj)] private float projectileLifetime = 3;
+        [SerializeField] [ShowIf(nameof(projectileType), ProjectileObjectType.hitscan)] private Material hitscanMaterial;
+        [SerializeField] [ShowIf(nameof(projectileType), ProjectileObjectType.hitscan)] private float hitscanLenght = 150;
+        [SerializeField] [ShowIf(nameof(projectileType), ProjectileObjectType.hitscan)] private float hitscanRendererWidth = .5f;
+        [SerializeField] [ShowIf(nameof(projectileType), ProjectileObjectType.hitscan)] private float hitscanRendererDuration = .3f;
         [SerializeField] private LayerMask targetLayerMasks;
         [SerializeField] private float maxAngleDeviation;
         [SerializeField] private float projectileDamage;
@@ -114,7 +114,7 @@ namespace TNova.Gameplay.Weapons
                         }
                     };
 
-                    _burstCoroutine = CoroutineManager.InvokeMultipleTimes(burstAmount, burstCadence, Shoot, onBurstEnd);
+                    _burstCoroutine = CoroutineManager.InvokeXAmountOfTimes(burstAmount, burstCadence, Shoot, onBurstEnd);
                 }
                 else if (weaponType == ProjectileWeaponType.manual)
                 {
@@ -142,7 +142,7 @@ namespace TNova.Gameplay.Weapons
             float spread = UnityEngine.Random.Range(-halfSpread, halfSpread);
 
             //Object type projectile, spawns (or activate) a bullet, aims it and then applies its attributes
-            if (objectType == ProjectileObjectType.gameobj)
+            if (projectileType == ProjectileObjectType.gameobj)
             {
                 float rotationCorrection = HandlerFacingRight ? 90 : 270;
 
@@ -155,7 +155,7 @@ namespace TNova.Gameplay.Weapons
                 bullet.SetVelocity(projectileSpeed);
             }
             //Hitscan type projectile, raycast the direction the weapon is facing and applies damage if it finds any ITarget
-            else if(objectType == ProjectileObjectType.hitscan)
+            else if(projectileType == ProjectileObjectType.hitscan)
             {
                 Vector2 facingCorrection = projectileSpawnPoint.right.normalized * (HandlerFacingRight ? 1 : -1);
                 Vector2 hitscanDeviation = RotateVector.Rotate2D(facingCorrection, spread);

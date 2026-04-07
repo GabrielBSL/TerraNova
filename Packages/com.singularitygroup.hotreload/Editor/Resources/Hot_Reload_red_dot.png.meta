@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 1e75a807c11be13469560b0669c044ae
+guid: 20ea6e315300aa04dba73f3f34efd433
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -132,6 +132,6 @@ AssetOrigin:
   serializedVersion: 1
   productId: 254358
   packageName: Hot Reload | Edit Code Without Compiling
-  packageVersion: 1.13.19
+  packageVersion: 1.13.20
   assetPath: Packages/com.singularitygroup.hotreload/Editor/Resources/Hot_Reload_red_dot.png
-  uploadId: 889110
+  uploadId: 894188

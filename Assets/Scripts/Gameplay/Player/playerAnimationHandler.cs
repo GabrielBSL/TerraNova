@@ -1,13 +1,18 @@
 using System;
+using TNova.Core.Coroutines;
 using UnityEngine;
 
 namespace TNova.Gameplay.Player
 {
-    [RequireComponent(typeof(PlayerFocusHandler))]
+    [RequireComponent(typeof(PlayerHealth))]
+    [RequireComponent(typeof(PlayerHealth))]
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(Animator))]
-    public class playerAnimationHandler : MonoBehaviour
+    public class PlayerAnimationHandler : MonoBehaviour
     {
+        [Header("Graphics")]
+        [SerializeField] private SpriteRenderer[] relevantRenderers;
+
         [Header("Bones")]
         [SerializeField] private Transform lowerBodyBone;
         [SerializeField] private Transform upperBodyBone;
@@ -16,6 +21,9 @@ namespace TNova.Gameplay.Player
         [Header("Torso Movement")]
         [SerializeField] [Range(100, 180f)] private float maxTorsoAngle = 120f;
         [SerializeField] [Range(0, .5f)] private float torsoAngleIntensity = 1/3f;
+
+        [Header("On Hit")]
+        [SerializeField] private float blinkingSpeed;
 
         [Header("Gizmos")]
         [SerializeField] private bool showMaxtorsoAngle;
@@ -29,14 +37,25 @@ namespace TNova.Gameplay.Player
         private readonly string _facingRightAnimVariable = "facingRight";
 
         private PlayerFocusHandler _focusHandler;
+        private PlayerHealth _playerHealth;
         private Rigidbody2D _rb2d;
         private Animator _animator;
 
         private void Awake()
         {
+            TryGetComponent(out _playerHealth);
             TryGetComponent(out _focusHandler);
             TryGetComponent(out _rb2d);
             TryGetComponent(out _animator);
+        }
+
+        private void OnEnable()
+        {
+            _playerHealth.OnDamageTake += Blink;
+        }
+        private void OnDisable()
+        {
+            _playerHealth.OnDamageTake += Blink;
         }
 
         private void Update()
@@ -110,6 +129,36 @@ namespace TNova.Gameplay.Player
                 walkingMulti = -1;
             }
             _animator.SetFloat(_walkingAnimationMultiplier, walkingMulti);
+        }
+
+        /// <summary>
+        /// Start blinking once the player takes damage, 
+        /// </summary>
+        private void Blink(float damageTaken, float invunerabilityDuration)
+        {
+            float halfDuration = invunerabilityDuration / 2;
+            float halfBlinkDuration = blinkingSpeed / 2;
+            Action halfBlinkAction = () =>
+            {
+                for (int i = 0; i < relevantRenderers.Length; i++)
+                {
+                    relevantRenderers[i].enabled = !relevantRenderers[i].enabled;
+                }
+            };
+            Action setRenderersToTrue = () =>
+            {
+                for (int i = 0; i < relevantRenderers.Length; i++)
+                {
+                    relevantRenderers[i].enabled = true;
+                }
+            };
+
+            CoroutineChain coroutineChain = new CoroutineChain();
+
+            coroutineChain.AddToChain(() => CoroutineManager.InvokeForXDuration(halfDuration, halfBlinkDuration, halfBlinkAction))
+                .AddToChain(() => CoroutineManager.InvokeForXDuration(halfDuration, halfBlinkDuration / 2, halfBlinkAction, setRenderersToTrue));
+
+            CoroutineManager.PlayChain(coroutineChain);
         }
     }
 }

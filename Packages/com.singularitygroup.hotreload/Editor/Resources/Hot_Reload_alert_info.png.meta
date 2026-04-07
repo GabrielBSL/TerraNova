@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: bba31446f591ee640852639f82492195
+guid: e3e29d9f943b8014e86989cf612ce793
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -129,6 +129,6 @@ AssetOrigin:
   serializedVersion: 1
   productId: 254358
   packageName: Hot Reload | Edit Code Without Compiling
-  packageVersion: 1.13.19
+  packageVersion: 1.13.20
   assetPath: Packages/com.singularitygroup.hotreload/Editor/Resources/Hot_Reload_alert_info.png
-  uploadId: 889110
+  uploadId: 894188

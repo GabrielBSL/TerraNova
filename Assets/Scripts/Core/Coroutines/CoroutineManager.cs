@@ -45,10 +45,24 @@ namespace TNova.Core.Coroutines
         /// <param name="repeatedAction"></param>
         /// <param name="onEnd"></param>
         /// <returns></returns>
-        public static Coroutine InvokeMultipleTimes(int actionCalls, float timeBetweenEachAction, Action repeatedAction, Action onEnd = null)
+        public static Coroutine InvokeXAmountOfTimes(int actionCalls, float timeBetweenEachAction, Action repeatedAction, Action onEnd = null)
         {
             CheckSceneCoroutineHandler();
-            return _sceneActionHandler.TimedAction(actionCalls, timeBetweenEachAction, repeatedAction, onEnd);
+            return _sceneActionHandler.RepeatActionForXDuration(actionCalls, timeBetweenEachAction, repeatedAction, onEnd);
+        }
+
+        /// <summary>
+        /// repeat a single action for a specified amount of time with y delay between each of them
+        /// </summary>
+        /// <param name="actionCalls"></param>
+        /// <param name="timeBetweenEachAction"></param>
+        /// <param name="repeatedAction"></param>
+        /// <param name="onEnd"></param>
+        /// <returns></returns>
+        public static Coroutine InvokeForXDuration(float totalDuration, float timeBetweenEachAction, Action repeatedAction, Action onEnd = null)
+        {
+            CheckSceneCoroutineHandler();
+            return _sceneActionHandler.RepeatActionForXDuration(totalDuration, timeBetweenEachAction, repeatedAction, onEnd);
         }
 
         /// <summary>
@@ -70,7 +84,7 @@ namespace TNova.Core.Coroutines
         /// <param name="invokeOnEndAction"></param>
         public static void StopSceneCoroutine(Coroutine coroutineToStop, bool invokeOnEndAction = false)
         {
-            if(coroutineToStop == null)
+            if (coroutineToStop == null)
             {
                 return;
             }
@@ -78,6 +92,33 @@ namespace TNova.Core.Coroutines
             CheckSceneCoroutineHandler();
             _sceneActionHandler.StopSceneCoroutine(coroutineToStop, invokeOnEndAction);
         }
+
+        //-------------------------
+        // Chain related functions
+        //-------------------------
+
+        /// <summary>
+        /// Play a chain of coroutines in sequence
+        /// </summary>
+        /// <param name="chain"></param>
+        public static void PlayChain(CoroutineChain chain)
+        {
+            CheckSceneCoroutineHandler();
+            _sceneActionHandler.PlayChain(chain);
+        }
+
+        /// <summary>
+        /// Stops a chain entirely and interrupts the current coroutine
+        /// </summary>
+        /// <param name="chain"></param>
+        public static void StopChain(CoroutineChain chain)
+        {
+            CheckSceneCoroutineHandler();
+            _sceneActionHandler.StopChain(chain);
+        }
+
+
+        //Private functions
 
         private static void CheckSceneCoroutineHandler()
         {

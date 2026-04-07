@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 117be1b308c6d944382510c8bc043c1d
+guid: 112c71fb1ee073940ab24cd81a014c12
 TextureImporter:
   fileIDToRecycleName: {}
   externalObjects: {}
@@ -90,6 +90,6 @@ AssetOrigin:
   serializedVersion: 1
   productId: 254358
   packageName: Hot Reload | Edit Code Without Compiling
-  packageVersion: 1.13.19
+  packageVersion: 1.13.20
   assetPath: Packages/com.singularitygroup.hotreload/Editor/Resources/Hot_Reload_icon_check_circle.png
-  uploadId: 889110
+  uploadId: 894188

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 871894a902913f043bd6403adf667b7f
+guid: 624e0438d514504488b2511eb98f3df3
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -126,6 +126,6 @@ AssetOrigin:
   serializedVersion: 1
   productId: 254358
   packageName: Hot Reload | Edit Code Without Compiling
-  packageVersion: 1.13.19
+  packageVersion: 1.13.20
   assetPath: Packages/com.singularitygroup.hotreload/Editor/Resources/Hot_Reload_icon_loading_star_light_mode_96.png
-  uploadId: 889110
+  uploadId: 894188

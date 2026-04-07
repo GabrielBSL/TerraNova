@@ -1,8 +1,9 @@
+using TNova.Gameplay.Environment;
 using UnityEngine;
 
 namespace TNova.Gameplay.Weapons
 {
-    public class Weapon : MonoBehaviour
+    public class Weapon : Item
     {
         [Header("Points")]
         [SerializeField] protected Transform leftGrip;

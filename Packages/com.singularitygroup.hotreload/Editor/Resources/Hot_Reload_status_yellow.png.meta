@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: a15be2fdacc518b468d3c26f1a2c4b60
+guid: 7327ed63735a85048977569f7e1f68a9
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -126,6 +126,6 @@ AssetOrigin:
   serializedVersion: 1
   productId: 254358
   packageName: Hot Reload | Edit Code Without Compiling
-  packageVersion: 1.13.19
+  packageVersion: 1.13.20
   assetPath: Packages/com.singularitygroup.hotreload/Editor/Resources/Hot_Reload_status_yellow.png
-  uploadId: 889110
+  uploadId: 894188

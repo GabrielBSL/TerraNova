@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: ebecd048d8c7c6e43856c365693c6d3b
+guid: aad127f5bf4a1ab48bd46b159c209652
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -118,6 +118,6 @@ AssetOrigin:
   serializedVersion: 1
   productId: 254358
   packageName: Hot Reload | Edit Code Without Compiling
-  packageVersion: 1.13.19
+  packageVersion: 1.13.20
   assetPath: Packages/com.singularitygroup.hotreload/Editor/Resources/Hot_Reload_Icn_Stop.png
-  uploadId: 889110
+  uploadId: 894188

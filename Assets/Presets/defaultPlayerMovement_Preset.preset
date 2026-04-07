@@ -1,0 +1,316 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!181963792 &2655988077585873504
+Preset:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: defaultPlayerMovement_Preset
+  m_TargetType:
+    m_NativeTypeID: 114
+    m_ManagedTypePPtr: {fileID: 11500000, guid: c048cf8379739c442b8e637f34c6eec8, type: 3}
+    m_ManagedTypeFallback: 
+  m_Properties:
+  - target: {fileID: 0}
+    propertyPath: m_Enabled
+    value: 1
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: m_EditorHideFlags
+    value: 0
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: m_EditorClassIdentifier
+    value: Assembly-CSharp::TNova.Player.PlayerMovement
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_Name
+    value: Move
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_Type
+    value: 0
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_ExpectedControlType
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_Id
+    value: c2c0b7b0-5706-4dd6-92df-aa815dcf706f
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_Processors
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_Interactions
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_SingletonActionBindings.Array.size
+    value: 3
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_SingletonActionBindings.Array.data[0].m_Name
+    value: AD
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_SingletonActionBindings.Array.data[0].m_Id
+    value: 0d4c02b9-1cdd-4a69-a224-cb0ba9c56513
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_SingletonActionBindings.Array.data[0].m_Path
+    value: 1DAxis
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_SingletonActionBindings.Array.data[0].m_Interactions
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_SingletonActionBindings.Array.data[0].m_Processors
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_SingletonActionBindings.Array.data[0].m_Groups
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_SingletonActionBindings.Array.data[0].m_Action
+    value: Move
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_SingletonActionBindings.Array.data[0].m_Flags
+    value: 4
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_SingletonActionBindings.Array.data[1].m_Name
+    value: negative
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_SingletonActionBindings.Array.data[1].m_Id
+    value: 90f1d2eb-b3b5-4f1e-b9dc-1ee6d945b4bd
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_SingletonActionBindings.Array.data[1].m_Path
+    value: <Keyboard>/a
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_SingletonActionBindings.Array.data[1].m_Interactions
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_SingletonActionBindings.Array.data[1].m_Processors
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_SingletonActionBindings.Array.data[1].m_Groups
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_SingletonActionBindings.Array.data[1].m_Action
+    value: Move
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_SingletonActionBindings.Array.data[1].m_Flags
+    value: 8
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_SingletonActionBindings.Array.data[2].m_Name
+    value: positive
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_SingletonActionBindings.Array.data[2].m_Id
+    value: e41fff82-698a-4359-8bc4-d35d8a3d5c7f
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_SingletonActionBindings.Array.data[2].m_Path
+    value: <Keyboard>/d
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_SingletonActionBindings.Array.data[2].m_Interactions
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_SingletonActionBindings.Array.data[2].m_Processors
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_SingletonActionBindings.Array.data[2].m_Groups
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_SingletonActionBindings.Array.data[2].m_Action
+    value: Move
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_SingletonActionBindings.Array.data[2].m_Flags
+    value: 8
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: moveAction.m_Flags
+    value: 0
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: flyAction.m_Name
+    value: Fly
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: flyAction.m_Type
+    value: 0
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: flyAction.m_ExpectedControlType
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: flyAction.m_Id
+    value: f5508f12-5a9a-46ad-82e2-9b8f066efb98
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: flyAction.m_Processors
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: flyAction.m_Interactions
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: flyAction.m_SingletonActionBindings.Array.size
+    value: 1
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: flyAction.m_SingletonActionBindings.Array.data[0].m_Name
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: flyAction.m_SingletonActionBindings.Array.data[0].m_Id
+    value: f41dfb95-552b-4d3c-8b09-021cc996bebb
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: flyAction.m_SingletonActionBindings.Array.data[0].m_Path
+    value: <Keyboard>/space
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: flyAction.m_SingletonActionBindings.Array.data[0].m_Interactions
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: flyAction.m_SingletonActionBindings.Array.data[0].m_Processors
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: flyAction.m_SingletonActionBindings.Array.data[0].m_Groups
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: flyAction.m_SingletonActionBindings.Array.data[0].m_Action
+    value: Fly
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: flyAction.m_SingletonActionBindings.Array.data[0].m_Flags
+    value: 0
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: flyAction.m_Flags
+    value: 0
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: maxHorizontalGroundSpeed
+    value: 25
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: maxHorizontalAirSpeed
+    value: 20
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: horizontalAcceleration
+    value: 10
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: horizontalDeacceleration
+    value: 20
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: maxAscendingSpeed
+    value: 20
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: maxDescendingSpeed
+    value: 60
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: verticalAccelerationAscending
+    value: 6
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: verticalAccelerationDescending
+    value: 9
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: verticalImpulseFromGround
+    value: 30
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: ascendingGravityForce
+    value: 5
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: descendingGravityForce
+    value: 10
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: verticalGasMax
+    value: 100
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: verticalGasDepletion
+    value: 25
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: verticalGasRechargeDelay
+    value: 0.5
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: verticalGasRechargeOnAir
+    value: 25
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: verticalGasRechargeOnGround
+    value: 100
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: groundLayerMask.m_Bits
+    value: 8
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: groundDetectionSize.x
+    value: 0.9
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: groundDetectionSize.y
+    value: 0.01
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: groundDetectionYOffset
+    value: -3.25
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: gasSlider
+    value: 
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: enableGizmos
+    value: 1
+    objectReference: {fileID: 0}
+  - target: {fileID: 0}
+    propertyPath: showGroundDetectionGizmo
+    value: 1
+    objectReference: {fileID: 0}
+  m_ExcludedProperties: []
+  m_CoupledType:
+    m_NativeTypeID: 0
+    m_ManagedTypePPtr: {fileID: 0}
+    m_ManagedTypeFallback: 
+  m_CoupledProperties: []
