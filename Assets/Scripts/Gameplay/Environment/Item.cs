@@ -1,14 +1,26 @@
+using TNova.Core.Inspector;
+using TNova.Gameplay.Player;
 using UnityEngine;
 
 namespace TNova.Gameplay.Environment
 {
     public class Item : MonoBehaviour
     {
-        [Header("Description")]
+        [Header("Common")]
         [SerializeField] private string itemName;
         [SerializeField] private string itemDescription;
         [SerializeField] private Rarity rarity;
         [SerializeField] private SpriteRenderer spriteRenderer;
+
+        [Header("Item Pool")]
+        [SerializeField] private bool inItemPool;
+        [SerializeField] [ShowIf(nameof(inItemPool), true)] private ItemPool itemPool;
+        [SerializeField] [ShowIf(nameof(inItemPool), true)] private bool isRepeatable;
+
+        public virtual void GetAddedToPlayer(PlayerInteractionHandler player)
+        {
+
+        }
 
         public string GetItemName()
         {
@@ -25,6 +37,22 @@ namespace TNova.Gameplay.Environment
         public Sprite GetSprite()
         {
             return spriteRenderer.sprite;
+        }
+        public bool GetInItemPool()
+        {
+            return inItemPool;
+        }
+        public ItemPool GetItemPool()
+        {
+            return itemPool;
+        }
+        public bool GetIsRepeatable()
+        {
+            return isRepeatable;
+        }
+        public virtual ItemType GetItemType()
+        {
+            return ItemType.any;
         }
     }
 }

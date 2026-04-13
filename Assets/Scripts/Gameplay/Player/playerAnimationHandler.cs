@@ -155,7 +155,8 @@ namespace TNova.Gameplay.Player
 
             CoroutineChain coroutineChain = new CoroutineChain();
 
-            coroutineChain.AddToChain(() => CoroutineManager.InvokeForXDuration(halfDuration, halfBlinkDuration, halfBlinkAction))
+            coroutineChain
+                .AddToChain(() => CoroutineManager.InvokeForXDuration(halfDuration, halfBlinkDuration, halfBlinkAction))
                 .AddToChain(() => CoroutineManager.InvokeForXDuration(halfDuration, halfBlinkDuration / 2, halfBlinkAction, setRenderersToTrue));
 
             CoroutineManager.PlayChain(coroutineChain);

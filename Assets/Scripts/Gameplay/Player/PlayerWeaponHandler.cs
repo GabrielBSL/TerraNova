@@ -1,5 +1,6 @@
-using System;
+using System.Collections.Generic;
 using TNova.Gameplay.Cam;
+using TNova.Gameplay.Environment;
 using TNova.Gameplay.Weapons;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -14,23 +15,31 @@ namespace TNova.Gameplay.Player
         [Header("Input Actions")]
         [SerializeField] private InputAction shootAction;
         [SerializeField] private InputAction reloadAction;
+        [SerializeField] private InputAction changeWeaponAction;
 
         [Header("Transforms")]
         [SerializeField] private Transform leftArmTarget;
         [SerializeField] private Transform rightArmTarget;
+        [SerializeField] private Transform upperBodyBone;
         [SerializeField] private Transform shoulderPoint;
 
         [Header("Weapons")]
         [SerializeField] private Weapon initialWeapon;
+        [SerializeField] private int maxWeaponsAmount = 3;
+
+        [Header("Collectable")]
+        [SerializeField] private Collectable collectablePrefab;
         
+        private List<Weapon> weaponsListInstances = new List<Weapon>();
+        private List<Weapon> weaponsListPrefabs = new List<Weapon>();
         private Weapon _currentEquipedWeapon;
-        private bool _shootButtonPressed;
 
         private void Awake()
         {
             TryGetComponent(out _animationHandler);
-            shootAction.performed += _ => { _shootButtonPressed = true; };
-            shootAction.canceled += _ => { _shootButtonPressed = false; };
+            shootAction.performed += _ => SetWeaponEngagement(true);
+            shootAction.canceled += _ => SetWeaponEngagement(false);
+            changeWeaponAction.performed += ctx => ChangeWeapon(ctx.ReadValue<Vector2>().y);
 
             reloadAction.performed += _ => ReloadWeapon();
         }
@@ -39,31 +48,59 @@ namespace TNova.Gameplay.Player
         {
             shootAction.Enable();
             reloadAction.Enable();
+            changeWeaponAction.Enable();
         }
         private void OnDisable()
         {
             shootAction.Disable();
             reloadAction.Disable(); 
+            changeWeaponAction.Disable();
         }
 
         private void Start()
         {
-            EquipWeapon(initialWeapon);
+            AddWeaponToList(initialWeapon);
         }
 
         private void Update()
         {
             SetWeaponDirectionAndPlayerGrips();
-            ShootCurrentWeapon();
         }
 
         private void ReloadWeapon()
         {
             _currentEquipedWeapon.ForceReload();
         }
-        private void EquipWeapon(Weapon weaponToEquip)
+
+        //It saves both the reference to the weapon instance and the weapon prefab (in case in need to create a collectable to drop a weapon)
+        public void AddWeaponToList(Weapon weaponToEquip)
         {
-            _currentEquipedWeapon = weaponToEquip;
+            Weapon newWeapon = Instantiate(weaponToEquip, shoulderPoint);
+
+            if (weaponsListInstances.Count >= maxWeaponsAmount)
+            {
+                int oldWeaponIndex = weaponsListInstances.IndexOf(_currentEquipedWeapon);
+
+                Collectable newCollectable = Instantiate(collectablePrefab, shoulderPoint.transform.position, Quaternion.identity);
+                newCollectable.InjectItem(weaponsListPrefabs[oldWeaponIndex]);
+
+                weaponsListInstances[oldWeaponIndex] = newWeapon;
+                weaponsListPrefabs[oldWeaponIndex] = weaponToEquip;
+
+                Destroy(_currentEquipedWeapon.gameObject);
+            }
+            else
+            {
+                if(_currentEquipedWeapon != null)
+                {
+                    _currentEquipedWeapon.gameObject.SetActive(false);
+                }
+
+                weaponsListPrefabs.Add(weaponToEquip);
+                weaponsListInstances.Add(newWeapon);
+            }
+
+            _currentEquipedWeapon = newWeapon;
             _currentEquipedWeapon.transform.position = shoulderPoint.position;
         }
 
@@ -94,9 +131,29 @@ namespace TNova.Gameplay.Player
             rightArmTarget.position = _currentEquipedWeapon.GetRightGripPosition();
         }
 
-        private void ShootCurrentWeapon()
+        private void SetWeaponEngagement(bool isEngaged)
         {
-            _currentEquipedWeapon.SetWeaponEngagement(_shootButtonPressed);
+            _currentEquipedWeapon.SetWeaponEngagement(isEngaged);
+        }
+
+        private void ChangeWeapon(float wheelDirection)
+        {
+            int weaponIndex = weaponsListInstances.IndexOf(_currentEquipedWeapon);
+
+            //If currentEquipedWeapon is not on the list (should not be possible)
+            if (weaponIndex == -1)
+            {
+                Debug.Log("test");
+                return;
+            }
+
+            //Simple wrap line, if it goes equal or beyond the current amount of weapons, it wraps to 0, equally, if goes below 0, it wraps to weaponsList.Count-1
+            int newWeaponIndex = (weaponIndex + (int)wheelDirection + weaponsListInstances.Count) % weaponsListInstances.Count;
+
+            _currentEquipedWeapon.gameObject.SetActive(false);
+            _currentEquipedWeapon = weaponsListInstances[newWeaponIndex];
+            _currentEquipedWeapon.gameObject.SetActive(true);
+
         }
     }
 }

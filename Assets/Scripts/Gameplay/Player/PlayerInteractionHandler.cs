@@ -106,7 +106,7 @@ namespace TNova.Gameplay.Player
         /// </summary>
         private void Interact()
         {
-
+            _lastDetectedInteractable?.Interact(this);
         }
 
         private void OnDrawGizmos()

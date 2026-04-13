@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace TNova.Test
 {
-    public class ProjectileTargetInjector : MonoBehaviour
+    public class ProjectileTargetInjector : MonoBehaviour                                
     {
         [SerializeField] private LayerMask layerMaskToInject;
 

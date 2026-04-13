@@ -10,15 +10,16 @@ using System;
 
 namespace TNova.Gameplay.Weapons
 {
-    public class ProjectileWeapon : Weapon
+    public class DefaultWeapon : Weapon
     {
         [Header("Weapon properties")]
         [SerializeField] private ProjectileWeaponType weaponType;
         [SerializeField] private int magazineSize;
         [SerializeField] private float reloadDuration;
         [SerializeField] private float weaponCadence;
-        [SerializeField] [ShowIf(nameof(weaponType), ProjectileWeaponType.semi)] private float burstCadence;
-        [SerializeField] [ShowIf(nameof(weaponType), ProjectileWeaponType.semi)] private int burstAmount;
+        [SerializeField] [ShowIf(nameof(weaponType), ProjectileWeaponType.semi)] private float semiCadence;
+        [SerializeField] [ShowIf(nameof(weaponType), ProjectileWeaponType.semi)] private int semiAmount;
+        [SerializeField] [ShowIf(nameof(weaponType), ProjectileWeaponType.burst)] private float burstAmount;
 
 
         [Header("Projectile properties")]
@@ -40,7 +41,7 @@ namespace TNova.Gameplay.Weapons
 
         private float _weaponReloadTimer = 0;
         private float _weaponActivationTimer = 0;
-        private bool _readyToEngage = true;
+        private bool _readyToShoot = true;
         private bool _allowWeaponActivationTimer = true;
         private int _currentMagazine;
         private Coroutine _burstCoroutine;
@@ -52,7 +53,7 @@ namespace TNova.Gameplay.Weapons
 
         private void OnEnable()
         {
-            GameEvents.RaiseWeaponActivated(crosshair, magazineSize);
+            GameEvents.RaiseWeaponActivated(GetSprite(), crosshair, magazineSize, _currentMagazine);
             _allowWeaponActivationTimer = true;
         }
         private void OnDisable()
@@ -90,16 +91,16 @@ namespace TNova.Gameplay.Weapons
                 return;
             }
 
-            //If weapon is semi or manual, first it fire a set amout of bullets in a set amount of time (or a single bullet in case of manual)
+            //If weapon is semi or manual, first it fire a set amout of bullets in a set amount of time (or a single shot in case of manual)
             //then stop itself. To reengage, player needs to release the engage button after the weapon activation time passed the burst delay
             if (!isEngaged && _allowWeaponActivationTimer)
             {
-                _readyToEngage = true;
+                _readyToShoot = true;
             }
-            else if (_readyToEngage && _weaponActivationTimer >= weaponCadence)
+            else if (_readyToShoot && _weaponActivationTimer >= weaponCadence)
             {
                 _weaponActivationTimer = 0;
-                _readyToEngage = false;
+                _readyToShoot = false;
 
                 if (weaponType == ProjectileWeaponType.semi)
                 {
@@ -108,17 +109,22 @@ namespace TNova.Gameplay.Weapons
                     Action onBurstEnd = () => 
                     {
                         _allowWeaponActivationTimer = true;
-                        if(_currentMagazine <= 0 && !isReloading)
-                        {
-                            isReloading = true;
-                        }
                     };
 
-                    _burstCoroutine = CoroutineManager.InvokeXAmountOfTimes(burstAmount, burstCadence, Shoot, onBurstEnd);
+                    _burstCoroutine = CoroutineManager.InvokeXAmountOfTimes(semiAmount, semiCadence, Shoot, onBurstEnd);
                 }
+
+                //If manual, shoots a single shot, if burst, shoots a bunch of shots at the same time
                 else if (weaponType == ProjectileWeaponType.manual)
                 {
                     Shoot();
+                }
+                else if(weaponType == ProjectileWeaponType.burst)
+                {
+                    for(int i = 0; i < burstAmount; i++)
+                    {
+                        Shoot();
+                    }
                 }
             }
         }
@@ -182,6 +188,11 @@ namespace TNova.Gameplay.Weapons
 
             _currentMagazine--;
             GameEvents.RaiseWeaponMagazineChanged(_currentMagazine);
+
+            if (_currentMagazine == 0 && autoReloadWhenDepleted)
+            {
+                isReloading = true;
+            }
         }
 
         private void ReloadMagazine()

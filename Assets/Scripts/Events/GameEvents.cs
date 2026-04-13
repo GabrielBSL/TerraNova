@@ -13,7 +13,7 @@ namespace TNova.Events
         public static event Action OnPlayerDeath;
 
         //Weapon related events
-        public static event Action<Sprite, int> OnWeaponActivated;
+        public static event Action<Sprite, Sprite, int, int> OnWeaponActivated;
         public static event Action<int> OnWeaponMagazineChanged;
         public static event Action<float> OnWeaponReloadPercentage;
 
@@ -25,7 +25,8 @@ namespace TNova.Events
         public static void RaiseOnPlayerDeath() => OnPlayerDeath?.Invoke();
 
         //Weapon related invokes
-        public static void RaiseWeaponActivated(Sprite weaponCrosshair, int maxMagazine) => OnWeaponActivated?.Invoke(weaponCrosshair, maxMagazine);
+        public static void RaiseWeaponActivated(Sprite weaponSprite, Sprite weaponCrosshair, int maxMagazine, int currentMagazine) => 
+            OnWeaponActivated?.Invoke(weaponSprite, weaponCrosshair, maxMagazine, currentMagazine);
         public static void RaiseWeaponMagazineChanged(int currentMagazine) => OnWeaponMagazineChanged?.Invoke(currentMagazine);
         public static void RaiseWeaponReloadPercentage(float reloadPercentage) => OnWeaponReloadPercentage?.Invoke(reloadPercentage);
     }

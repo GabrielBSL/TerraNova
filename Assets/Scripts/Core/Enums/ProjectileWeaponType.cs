@@ -3,5 +3,6 @@ public enum ProjectileWeaponType
 {
     manual,
     semi,
-    auto
+    auto,
+    burst
 }

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TNova.Gameplay
+namespace TNova.Gameplay.Managers
 {
     public class GameManager : MonoBehaviour
     {

@@ -8,11 +8,15 @@ namespace TNova.UI
 {
     public class HUDManager : MonoBehaviour
     {
-        [Header("PlayerInfo")]
+        [Header("Player Info")]
         [SerializeField] private TextMeshProUGUI playerHealthText;
         [SerializeField] private Slider healthSlider;
         [SerializeField] private TextMeshProUGUI playerGasText;
         [SerializeField] private Slider gasSlider;
+
+        [Header("Item Info")]
+        [SerializeField] private Image weaponImage;
+        [SerializeField] private Image consumableImage;
 
         [Header("Crosshair")]
         [SerializeField] private Image crosshairImage;
@@ -95,10 +99,12 @@ namespace TNova.UI
         //---------------------------------
         //Weapon events receiver functions
         //---------------------------------
-        private void receiveNewWeaponInfo(Sprite weaponCrosshair, int magazineSize)
+        private void receiveNewWeaponInfo(Sprite weaponSprite, Sprite weaponCrosshair, int magazineSize, int currentMagazine)
         {
+            weaponImage.sprite = weaponSprite;
             crosshairImage.sprite = weaponCrosshair;
             _playerCurrentWeaponMagazineSize = magazineSize;
+            ReceiveCurrentWeaponMagazine(currentMagazine);
         }
         private void ReceiveCurrentWeaponMagazine(int currentMagazine)
         {

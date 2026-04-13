@@ -233,7 +233,29 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: barFrame_HUD
+      name: flatButton_Sprite
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 2, y: 4, z: 4, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b649debaa80257f459942b7b517691ab
+      internalID: 870330289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blueFrame_Sprite
       rect:
         serializedVersion: 2
         x: 480
@@ -241,15 +263,37 @@ TextureImporter:
         width: 32
         height: 12
       alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 3, y: 0, z: 3, w: 0}
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 4, y: 5, z: 4, w: 5}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ac1b8cce9bf267e4c8b31eca9ec1cd1c
-      internalID: -1251422594
+      spriteID: b4ea514c2b852dd44b786d857fdadbb7
+      internalID: 858836350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: orangeFrame_Sprite
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 107
+        width: 30
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 3, y: 4, z: 3, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dec502c06c15cf409df633b9da6470b
+      internalID: 926210605
       vertices: []
       indices: 
       edges: []
@@ -311,6 +355,9 @@ TextureImporter:
       Spritesheet_UI_Flat_8: -8288581524264450484
       Spritesheet_UI_Flat_9: -1892398262583543129
       barFrame_HUD: -1018132181532940152
+      blueFrame_Sprite: 858836350
+      flatButton_Sprite: 870330289
+      orangeFrame_Sprite: 926210605
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

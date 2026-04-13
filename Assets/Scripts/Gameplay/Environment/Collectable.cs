@@ -1,4 +1,5 @@
 using System;
+using TNova.Gameplay.Player;
 using UnityEngine;
 
 namespace TNova.Gameplay.Environment
@@ -10,12 +11,13 @@ namespace TNova.Gameplay.Environment
         public void InjectItem(Item itemToInject)
         {
             _item = itemToInject;
-            DisplayItem();
+            interactableRenderer.sprite = itemToInject.GetSprite();
         }
 
-        private void DisplayItem()
+        public override void Interact(PlayerInteractionHandler player)
         {
-            
+            _item.GetAddedToPlayer(player);
+            Destroy(gameObject);
         }
     }
 }

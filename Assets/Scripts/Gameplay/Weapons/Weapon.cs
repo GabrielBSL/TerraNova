@@ -1,4 +1,5 @@
 using TNova.Gameplay.Environment;
+using TNova.Gameplay.Player;
 using UnityEngine;
 
 namespace TNova.Gameplay.Weapons
@@ -9,6 +10,9 @@ namespace TNova.Gameplay.Weapons
         [SerializeField] protected Transform leftGrip;
         [SerializeField] protected Transform rightGrip;
         [SerializeField] protected Transform projectileSpawnPoint;
+
+        [Header("General")]
+        [SerializeField] protected bool autoReloadWhenDepleted = true;
 
         [Header("Graphics")]
         [SerializeField] protected Sprite crosshair;
@@ -21,6 +25,18 @@ namespace TNova.Gameplay.Weapons
         public void SetWeaponEngagement(bool toEngage)
         {
             isEngaged = toEngage;
+        }
+
+        public override void GetAddedToPlayer(PlayerInteractionHandler player)
+        {
+            if (player.TryGetComponent(out PlayerWeaponHandler playerWeaponHandler))
+            {
+                playerWeaponHandler.AddWeaponToList(this);
+            }
+        }
+        public override ItemType GetItemType()
+        {
+            return ItemType.weapon;
         }
 
         public Vector2 GetLeftGripPosition() => leftGrip.position;

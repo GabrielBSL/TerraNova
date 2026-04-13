@@ -4,83 +4,91 @@ using UnityEngine;
 
 namespace TNova.Editor
 {
-    /// <summary>
-    /// Custom drawer that controls whether a field
-    /// is visible or disabled in the Inspector.
-    /// </summary>
     [CustomPropertyDrawer(typeof(ShowIfAttribute))]
     public class ShowIfDrawer : PropertyDrawer
     {
         public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
         {
             ShowIfAttribute showIf = (ShowIfAttribute)attribute;
-
             bool conditionMet = IsConditionMet(property, showIf);
 
-            // If we are hiding and the condition is false → draw nothing
-            if (!conditionMet && !showIf.disableInsteadOfHide)
+            if (!conditionMet)
                 return;
 
-            // Disable the field instead of hiding it
-            bool previousGUIState = GUI.enabled;
-            GUI.enabled = conditionMet || !showIf.disableInsteadOfHide;
+            bool previousState = GUI.enabled;
+            GUI.enabled = conditionMet;
 
             EditorGUI.PropertyField(position, property, label, true);
 
-            GUI.enabled = previousGUIState;
+            GUI.enabled = previousState;
         }
 
         public override float GetPropertyHeight(SerializedProperty property, GUIContent label)
         {
             ShowIfAttribute showIf = (ShowIfAttribute)attribute;
-
             bool conditionMet = IsConditionMet(property, showIf);
 
-            // Returning 0 removes the reserved space in the Inspector
-            if (!conditionMet && !showIf.disableInsteadOfHide)
+            if (!conditionMet)
                 return 0f;
 
-            // Let Unity calculate the correct height
             return EditorGUI.GetPropertyHeight(property, label, true);
         }
 
         private bool IsConditionMet(SerializedProperty property, ShowIfAttribute showIf)
         {
-            // Example property path:
-            // "stats.Array.data[0].speed"
             string propertyPath = property.propertyPath;
-
-            // Remove the field name → get the parent path
             int lastDot = propertyPath.LastIndexOf('.');
-            string parentPath = lastDot >= 0
-                ? propertyPath.Substring(0, lastDot)
-                : "";
+            string parentPath = lastDot >= 0 ? propertyPath.Substring(0, lastDot) : "";
 
-            // Build the enum's full path
-            string enumPath = string.IsNullOrEmpty(parentPath)
-                ? showIf.enumFieldName
-                : $"{parentPath}.{showIf.enumFieldName}";
+            string targetPath = string.IsNullOrEmpty(parentPath)
+                ? showIf.fieldName
+                : $"{parentPath}.{showIf.fieldName}";
 
-            SerializedProperty enumProperty =
-                property.serializedObject.FindProperty(enumPath);
+            SerializedProperty targetProperty =
+                property.serializedObject.FindProperty(targetPath);
 
-            if (enumProperty == null)
+            if (targetProperty == null)
             {
-                Debug.LogWarning(
-                    $"ShowIf: Could not find enum field '{enumPath}' on {property.serializedObject.targetObject}");
-                return true; // Fail safe
+                Debug.LogWarning($"ShowIf: Could not find field '{targetPath}'");
+                return true; // fail-safe
             }
 
-            if (enumProperty.propertyType != SerializedPropertyType.Enum)
-                return true;
-
-            foreach (int allowedValue in showIf.enumValues)
+            foreach (object value in showIf.compareValues)
             {
-                if (enumProperty.enumValueIndex == allowedValue)
+                if (PropertyEquals(targetProperty, value))
                     return true;
             }
 
             return false;
+        }
+
+        private bool PropertyEquals(SerializedProperty prop, object value)
+        {
+            switch (prop.propertyType)
+            {
+                case SerializedPropertyType.Boolean:
+                    return value is bool b && prop.boolValue == b;
+
+                case SerializedPropertyType.Integer:
+                    return value is int i && prop.intValue == i;
+
+                case SerializedPropertyType.Float:
+                    return value is float f && Mathf.Approximately(prop.floatValue, f);
+
+                case SerializedPropertyType.String:
+                    return value is string s && prop.stringValue == s;
+
+                case SerializedPropertyType.Enum:
+                    return value != null &&
+                           prop.enumValueIndex == (int)value;
+
+                case SerializedPropertyType.ObjectReference:
+                    return value is Object o && prop.objectReferenceValue == o;
+
+                default:
+                    Debug.LogWarning($"ShowIf: Unsupported type {prop.propertyType}");
+                    return false;
+            }
         }
     }
 }
