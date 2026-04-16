@@ -19,6 +19,8 @@ namespace TNova.Gameplay.Weapons
 
         protected bool isEngaged = false;
         protected bool isReloading = false;
+        protected bool toConsumeWeapon = true;
+
         public bool HandlerFacingRight { get; set; } = true;
 
         public virtual void ForceReload() { }
@@ -26,9 +28,14 @@ namespace TNova.Gameplay.Weapons
         {
             isEngaged = toEngage;
         }
+        public void SetWeaponConsumption(bool toConsume)
+        {
+            toConsumeWeapon = toConsume;
+        }
 
         public override void GetAddedToPlayer(PlayerInteractionHandler player)
         {
+            base.GetAddedToPlayer(player);
             if (player.TryGetComponent(out PlayerWeaponHandler playerWeaponHandler))
             {
                 playerWeaponHandler.AddWeaponToList(this);

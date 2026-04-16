@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using TNova.Gameplay.Cam;
 using TNova.Gameplay.Environment;
@@ -33,6 +34,8 @@ namespace TNova.Gameplay.Player
         private List<Weapon> weaponsListInstances = new List<Weapon>();
         private List<Weapon> weaponsListPrefabs = new List<Weapon>();
         private Weapon _currentEquipedWeapon;
+        private bool _consumeAmmo = true;
+        private bool _weaponEngaged = false;
 
         private void Awake()
         {
@@ -65,6 +68,13 @@ namespace TNova.Gameplay.Player
         private void Update()
         {
             SetWeaponDirectionAndPlayerGrips();
+            SetWeaponStatuses();
+        }
+
+        private void SetWeaponStatuses()
+        {
+            _currentEquipedWeapon.SetWeaponEngagement(_weaponEngaged);
+            _currentEquipedWeapon.SetWeaponConsumption(_consumeAmmo);
         }
 
         private void ReloadWeapon()
@@ -133,7 +143,11 @@ namespace TNova.Gameplay.Player
 
         private void SetWeaponEngagement(bool isEngaged)
         {
-            _currentEquipedWeapon.SetWeaponEngagement(isEngaged);
+            _weaponEngaged = isEngaged;
+        }
+        public void SetAmmoConsumption(bool toConsume)
+        {
+            _consumeAmmo = toConsume;
         }
 
         private void ChangeWeapon(float wheelDirection)
@@ -143,7 +157,6 @@ namespace TNova.Gameplay.Player
             //If currentEquipedWeapon is not on the list (should not be possible)
             if (weaponIndex == -1)
             {
-                Debug.Log("test");
                 return;
             }
 
@@ -153,7 +166,6 @@ namespace TNova.Gameplay.Player
             _currentEquipedWeapon.gameObject.SetActive(false);
             _currentEquipedWeapon = weaponsListInstances[newWeaponIndex];
             _currentEquipedWeapon.gameObject.SetActive(true);
-
         }
     }
 }

@@ -4,5 +4,6 @@ public enum ItemType
     weapon,
     consumable,
     modification,
-    upgrade
+    augment,
+    kernel
 }

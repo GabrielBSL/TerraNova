@@ -1,4 +1,4 @@
-using TNova.Core.Inspector;
+using TNova.Core.Attributes;
 using TNova.Gameplay.Environment;
 using TNova.Gameplay.Managers;
 using UnityEngine;

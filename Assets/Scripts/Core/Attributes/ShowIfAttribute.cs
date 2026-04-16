@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace TNova.Core.Inspector
+namespace TNova.Core.Attributes
 {
     [AttributeUsage(AttributeTargets.Field)]
     public class ShowIfAttribute : PropertyAttribute

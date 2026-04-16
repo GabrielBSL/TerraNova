@@ -3,7 +3,7 @@ using TNova.Events;
 using TNova.Core.Math;
 using TNova.Core.Pooling;
 using TNova.Core.Drawing;
-using TNova.Core.Inspector;
+using TNova.Core.Attributes;
 using TNova.Core.Coroutines;
 using TNova.Gameplay.Environment;
 using System;
@@ -186,12 +186,15 @@ namespace TNova.Gameplay.Weapons
                 Drawer2D.RendererDrawLine(projectileSpawnPoint.position, hitPosition, hitscanRendererWidth, hitscanRendererDuration, hitscanMaterial);
             }
 
-            _currentMagazine--;
-            GameEvents.RaiseWeaponMagazineChanged(_currentMagazine);
-
-            if (_currentMagazine == 0 && autoReloadWhenDepleted)
+            if (toConsumeWeapon)
             {
-                isReloading = true;
+                _currentMagazine--;
+                GameEvents.RaiseWeaponMagazineChanged(_currentMagazine);
+
+                if (_currentMagazine == 0 && autoReloadWhenDepleted)
+                {
+                    isReloading = true;
+                }
             }
         }
 

@@ -1,4 +1,5 @@
 using System;
+using TNova.Core.Effects;
 using UnityEngine;
 
 namespace TNova.Events
@@ -10,6 +11,10 @@ namespace TNova.Events
         public static event Action<float> OnPlayerHealthChanged;
         public static event Action<float> OnPlayerMaxGasChanged;
         public static event Action<float> OnPlayerGasChanged;
+        public static event Action<Sprite> OnNewPlayerAbility;
+        public static event Action<float> OnPlayerAbilityUsed;
+        public static event Action<Sprite> OnPlayerConsumableHighlight;
+        public static event Action<EffectDescription> OnAddPlayerStatusInfo;
         public static event Action OnPlayerDeath;
 
         //Weapon related events
@@ -22,6 +27,10 @@ namespace TNova.Events
         public static void RaisePlayerHealthChanged(float currentHealth) => OnPlayerHealthChanged?.Invoke(currentHealth);
         public static void RaisePlayerMaxGasChanged(float maxGas) => OnPlayerMaxGasChanged?.Invoke(maxGas);
         public static void RaisePlayerGasChanged(float currentGas) => OnPlayerGasChanged?.Invoke(currentGas);
+        public static void RaiseNewPlayerAbility(Sprite abilityIcon) => OnNewPlayerAbility?.Invoke(abilityIcon);
+        public static void RaisePlayerAbilityUsed(float cooldown) => OnPlayerAbilityUsed?.Invoke(cooldown);
+        public static void RaisePlayerConsumableHighlight(Sprite consumableSprite) => OnPlayerConsumableHighlight?.Invoke(consumableSprite);
+        public static void RaiseAddPlayerStatusInfo(EffectDescription effectDescription) => OnAddPlayerStatusInfo?.Invoke(effectDescription);
         public static void RaiseOnPlayerDeath() => OnPlayerDeath?.Invoke();
 
         //Weapon related invokes

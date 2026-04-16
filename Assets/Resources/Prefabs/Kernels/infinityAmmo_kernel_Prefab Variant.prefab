@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &324930618554171461
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1084769204998136049, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1084769204998136049, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1084769204998136049, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1084769204998136049, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1084769204998136049, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1084769204998136049, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1084769204998136049, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1084769204998136049, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1084769204998136049, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1084769204998136049, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7234992065475406115, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: m_Name
+      value: infinityAmmo_kernel_Prefab Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 7766333941128170915, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: m_Size.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7766333941128170915, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: m_Size.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7766333941128170915, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 5929268984432166123, guid: d78a7637355930d479983f0b227af54a, type: 3}
+    - target: {fileID: 7766333941128170915, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7879210992820019039, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: cooldown
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7879210992820019039, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: duration
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7879210992820019039, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: itemName
+      value: Ammo suply kernel
+      objectReference: {fileID: 0}
+    - target: {fileID: 7879210992820019039, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: kernelIcon
+      value: 
+      objectReference: {fileID: 5929268984432166123, guid: d78a7637355930d479983f0b227af54a, type: 3}
+    - target: {fileID: 7879210992820019039, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: spriteRenderer
+      value: 
+      objectReference: {fileID: 8018075567910866406}
+    - target: {fileID: 7879210992820019039, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: itemDescription
+      value: 'Ability - Infinite ammo: allows the player to shoot without wasting
+        ammo for a short period of time'
+      objectReference: {fileID: 0}
+    - target: {fileID: 7879210992820019039, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: onActivate.abilities.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7879210992820019039, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: 'managedReferences[4687386649897730165]'
+      value: TNova.Gameplay TNova.Gameplay.Abilities.Data.InfiniteAmmoData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7879210992820019039, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: onActivate.abilities.Array.data[0].data
+      value: 4687386649897730165
+      objectReference: {fileID: 0}
+    - target: {fileID: 7879210992820019039, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: onActivate.abilities.Array.data[0].ability
+      value: 
+      objectReference: {fileID: 11400000, guid: 4f43089c03f7d2c45a4b46120b5236b5, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+--- !u!212 &8018075567910866406 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 7766333941128170915, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+  m_PrefabInstance: {fileID: 324930618554171461}
+  m_PrefabAsset: {fileID: 0}

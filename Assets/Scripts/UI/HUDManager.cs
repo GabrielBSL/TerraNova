@@ -1,4 +1,7 @@
+using System.Collections.Generic;
 using TMPro;
+using TNova.Core.Coroutines;
+using TNova.Core.Effects;
 using TNova.Events;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -13,10 +16,14 @@ namespace TNova.UI
         [SerializeField] private Slider healthSlider;
         [SerializeField] private TextMeshProUGUI playerGasText;
         [SerializeField] private Slider gasSlider;
+        [SerializeField] private Transform playerStatusLayoutGroup;
+        [SerializeField] private HUDPlayerStatusInfo playerStatusInfoPrefab;
 
         [Header("Item Info")]
         [SerializeField] private Image weaponImage;
         [SerializeField] private Image consumableImage;
+        [SerializeField] private Image abilityImage;
+        [SerializeField] private Image abilityTimerImage;
 
         [Header("Crosshair")]
         [SerializeField] private Image crosshairImage;
@@ -26,7 +33,6 @@ namespace TNova.UI
 
         private float _playerMaxHealth;
         private float _playerMaxGas;
-        private float _playerMaxMagazine;
         private int _playerCurrentWeaponMagazineSize;
 
         //To make so that every crosshair bar have their own space, each one gets one portion of the circle
@@ -41,10 +47,15 @@ namespace TNova.UI
             GameEvents.OnPlayerMaxHealthChanged += ReceivePlayerNewMaxHealth;
             GameEvents.OnPlayerHealthChanged += ReceivePlayerCurrentHealth;
 
-
             GameEvents.OnWeaponActivated += receiveNewWeaponInfo;
             GameEvents.OnWeaponMagazineChanged += ReceiveCurrentWeaponMagazine;
             GameEvents.OnWeaponReloadPercentage += ReceiveWeaponReloadPercentage;
+
+            GameEvents.OnPlayerConsumableHighlight += ReceiveCurrentConsumable;
+            GameEvents.OnAddPlayerStatusInfo += ReceiveAddPlayerStatusInfo;
+
+            GameEvents.OnNewPlayerAbility += ReceiveNewAbilityIcon;
+            GameEvents.OnPlayerAbilityUsed += ReceiveAbilityCooldown;
         }
         private void OnDisable()
         {
@@ -56,6 +67,12 @@ namespace TNova.UI
             GameEvents.OnWeaponActivated -= receiveNewWeaponInfo;
             GameEvents.OnWeaponMagazineChanged -= ReceiveCurrentWeaponMagazine;
             GameEvents.OnWeaponReloadPercentage -= ReceiveWeaponReloadPercentage;
+
+            GameEvents.OnPlayerConsumableHighlight -= ReceiveCurrentConsumable;
+            GameEvents.OnAddPlayerStatusInfo -= ReceiveAddPlayerStatusInfo;
+
+            GameEvents.OnNewPlayerAbility -= ReceiveNewAbilityIcon;
+            GameEvents.OnPlayerAbilityUsed -= ReceiveAbilityCooldown;
         }
 
         private void Update()
@@ -71,6 +88,7 @@ namespace TNova.UI
         //---------------------------------
         //Player events receiver functions
         //---------------------------------
+        #region Player
         private void ReceivePlayerNewMaxHealth(float maxHealth)
         {
             healthSlider.maxValue = maxHealth;
@@ -95,10 +113,12 @@ namespace TNova.UI
             playerGasText.text = ((int)currentGas).ToString();
             crosshairGasImage.fillAmount = (currentGas / _playerMaxGas) * _crosshairGasMaxFill;
         }
+        #endregion
 
         //---------------------------------
         //Weapon events receiver functions
         //---------------------------------
+        #region Weapons
         private void receiveNewWeaponInfo(Sprite weaponSprite, Sprite weaponCrosshair, int magazineSize, int currentMagazine)
         {
             weaponImage.sprite = weaponSprite;
@@ -118,5 +138,38 @@ namespace TNova.UI
             crosshairMagazineImage.fillAmount = currentPercentage * _crosshairMagazineMaxFill;
             crosshairMagazineImage.color = Color.darkGray;
         }
+        #endregion
+
+        //---------------------------------
+        //Consumable events receiver functions
+        //---------------------------------
+        #region Consumable
+        private void ReceiveCurrentConsumable(Sprite consumableSprite)
+        {
+            //If consumable is null (player does not have a consumable equiped), it will only make it invisible
+            consumableImage.color = new Color(1, 1, 1, consumableSprite == null ? 0 : 1);
+            consumableImage.sprite = consumableSprite;
+        }
+        private void ReceiveAddPlayerStatusInfo(EffectDescription effectInfo)
+        {
+            var newPlayerStatus = Instantiate(playerStatusInfoPrefab, playerStatusLayoutGroup);
+            newPlayerStatus.UpdateStatus(effectInfo);
+        }
+        #endregion
+
+        //---------------------------------
+        //Ability events receiver functions
+        //---------------------------------
+        #region Ability
+        private void ReceiveNewAbilityIcon(Sprite abilityIcon)
+        {
+            abilityImage.color = new Color(1, 1, 1, abilityIcon == null ? 0 : 1);
+            abilityImage.sprite = abilityIcon;
+        }
+        private void ReceiveAbilityCooldown(float cooldown)
+        {
+            CoroutineManager.TweenFloat(1, 0, cooldown, (float i) => { abilityTimerImage.fillAmount = i; } );
+        }
+        #endregion
     }
 }

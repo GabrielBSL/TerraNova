@@ -33,7 +33,7 @@ namespace TNova.Gameplay.Player
 
         [Header("Vertical Gas")]
         [SerializeField] private float verticalGasMax = 100;
-        [SerializeField] private float verticalGasDepletion = 25;
+        [SerializeField] private float verticalGasConsumption = 25;
         [SerializeField] private float verticalGasRechargeDelay = 1;
         [SerializeField] private float verticalGasRechargeOnAir = 25;
         [SerializeField] private float verticalGasRechargeOnGround = 100;
@@ -56,6 +56,9 @@ namespace TNova.Gameplay.Player
         private float _verticalGasDelayTimer;
         private bool _flyButtonPressed;
         private bool _onGround;
+
+        private float _bonusHorizontalSpeedMultiplier = 1;
+        private float _bonusVerticalGasConsumptionMultiplier = 1;
 
         private void Awake()
         {
@@ -104,8 +107,8 @@ namespace TNova.Gameplay.Player
 
         private void ApplyHorizontalForce()
         {
-            //Depending if the player is on ground or on air, the max speed will be different
-            float targetSpeed = _horizontalInputValue * (_onGround ? maxHorizontalGroundSpeed : maxHorizontalAirSpeed);
+            //Depending if the player is on ground or on air, the max speed will be different, plus a bonus multiplier for consumables and modifiers to change
+            float targetSpeed = _horizontalInputValue * (_onGround ? maxHorizontalGroundSpeed : maxHorizontalAirSpeed) * _bonusHorizontalSpeedMultiplier;
             float speedDifference = targetSpeed - _rb2d.linearVelocityX;
             float accelForceToApply = horizontalAcceleration;
 
@@ -149,7 +152,8 @@ namespace TNova.Gameplay.Player
             //if player is not on ground and the fly button is pressed
             else if(_flyButtonPressed)
             {
-                _currentVerticalGas = Mathf.Max(_currentVerticalGas - Time.deltaTime * verticalGasDepletion, 0);
+                //Gas consumption
+                _currentVerticalGas = Mathf.Max(_currentVerticalGas - Time.deltaTime * verticalGasConsumption * _bonusVerticalGasConsumptionMultiplier, 0);
 
                 if(Mathf.Approximately(_currentVerticalGas, 0))
                 {
@@ -213,6 +217,16 @@ namespace TNova.Gameplay.Player
             {
                 _rb2d.AddForce(Vector2.up * verticalImpulseFromGround, ForceMode2D.Impulse);
             }
+        }
+
+        public void AddHorizontalMultiplier(float amount)
+        {
+            _bonusHorizontalSpeedMultiplier += amount;
+        }
+        public void AddVerticalGasConsumptionMultiplier(float amount)
+        {
+            _bonusVerticalGasConsumptionMultiplier += amount;
+            Debug.Log("test");
         }
 
         private void OnDrawGizmos()

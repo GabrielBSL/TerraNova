@@ -1,0 +1,200 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &94523530607803142
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1159797562605468155, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1159797562605468155, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1159797562605468155, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1159797562605468155, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1159797562605468155, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1159797562605468155, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1159797562605468155, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1159797562605468155, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1159797562605468155, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1159797562605468155, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4911027505639091406, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: m_Name
+      value: nuclearPowerTank_augment_Prefab
+      objectReference: {fileID: 0}
+    - target: {fileID: 6830664121722134783, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: m_Size.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6830664121722134783, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: m_Size.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6830664121722134783, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1642556413130909609, guid: 8e8657f0b16ad704899bff886a1eed7e, type: 3}
+    - target: {fileID: 6830664121722134783, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: rarity
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: itemName
+      value: Nuclear powered tank
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: itemPool
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: maxStack
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: inItemPool
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: itemDescription
+      value: Changes the regular tank to a nuclear powered tank, allowing longer
+        flights before needing to recharge
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: 'managedReferences[-2]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: onApply.effects.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: onApply.effects.Array.data[0].data
+      value: 4687386649897730133
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: onApply.effects.Array.data[0].effect
+      value: 
+      objectReference: {fileID: 11400000, guid: 1e2f1bdd5ab9c354f995769b362007a8, type: 2}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: 'managedReferences[4687386649897730130]'
+      value: TNova.Gameplay TNova.Gameplay.Effects.Data.ModifyGasConsumptionData
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: 'managedReferences[4687386649897730132]'
+      value: TNova.Gameplay TNova.Gameplay.Effects.Data.ModifySpeedData
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: 'managedReferences[4687386649897730133]'
+      value: TNova.Gameplay TNova.Gameplay.Effects.Data.ModifyGasConsumptionData
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: managedReferences[4687386649897730130].icon
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: managedReferences[4687386649897730130].name
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: managedReferences[4687386649897730132].icon
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: managedReferences[4687386649897730132].name
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: managedReferences[4687386649897730133].icon
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: managedReferences[4687386649897730133].name
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: managedReferences[4687386649897730130].amount
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: managedReferences[4687386649897730132].amount
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: managedReferences[4687386649897730133].amount
+      value: -0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: managedReferences[4687386649897730130].duration
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: managedReferences[4687386649897730132].duration
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: managedReferences[4687386649897730133].duration
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: managedReferences[4687386649897730130].notifyHud
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: managedReferences[4687386649897730132].notifyHud
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: managedReferences[4687386649897730133].notifyHud
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: managedReferences[4687386649897730130].description
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: managedReferences[4687386649897730132].description
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 9035650542121630517, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}
+      propertyPath: managedReferences[4687386649897730133].description
+      value: 
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 46f6ab55c16e089409a23b72ad6405be, type: 3}

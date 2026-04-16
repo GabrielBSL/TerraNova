@@ -1,4 +1,4 @@
-using TNova.Core.Inspector;
+using TNova.Core.Attributes;
 using TNova.Gameplay.Player;
 using UnityEngine;
 
@@ -8,7 +8,7 @@ namespace TNova.Gameplay.Environment
     {
         [Header("Common")]
         [SerializeField] private string itemName;
-        [SerializeField] private string itemDescription;
+        [SerializeField] [TextArea(3, 10)] private string itemDescription;
         [SerializeField] private Rarity rarity;
         [SerializeField] private SpriteRenderer spriteRenderer;
 
