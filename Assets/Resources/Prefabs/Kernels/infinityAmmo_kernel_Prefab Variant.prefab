@@ -70,11 +70,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7879210992820019039, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
       propertyPath: cooldown
-      value: 1
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 7879210992820019039, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
       propertyPath: duration
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7879210992820019039, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
       propertyPath: itemName
@@ -109,6 +109,22 @@ PrefabInstance:
       propertyPath: onActivate.abilities.Array.data[0].ability
       value: 
       objectReference: {fileID: 11400000, guid: 4f43089c03f7d2c45a4b46120b5236b5, type: 2}
+    - target: {fileID: 7879210992820019039, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: managedReferences[4687386649897730165].icon
+      value: 
+      objectReference: {fileID: -8370573578128296886, guid: dc8b3497dd9ad9a45934efcba5e0c089, type: 3}
+    - target: {fileID: 7879210992820019039, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: managedReferences[4687386649897730165].name
+      value: Infinite Ammo
+      objectReference: {fileID: 0}
+    - target: {fileID: 7879210992820019039, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: managedReferences[4687386649897730165].notifyHud
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7879210992820019039, guid: 0abe1d9594548b348a7d6eb36fb78993, type: 3}
+      propertyPath: managedReferences[4687386649897730165].description
+      value: Shots will not decrease the gun magazine
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

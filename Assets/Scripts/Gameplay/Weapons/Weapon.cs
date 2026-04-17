@@ -31,6 +31,7 @@ namespace TNova.Gameplay.Weapons
         public void SetWeaponConsumption(bool toConsume)
         {
             toConsumeWeapon = toConsume;
+
         }
 
         public override void GetAddedToPlayer(PlayerInteractionHandler player)

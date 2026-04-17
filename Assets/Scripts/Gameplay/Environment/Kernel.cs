@@ -1,6 +1,7 @@
 using TNova.Core.Abilities;
 using TNova.Core.Coroutines;
 using TNova.Core.Effects;
+using TNova.Events;
 using TNova.Gameplay.Player;
 using UnityEngine;
 
@@ -43,8 +44,9 @@ namespace TNova.Gameplay.Environment
             }
 
             _onCooldown = true;
-            CoroutineManager.InvokeOnEnd(cooldown, () => { _onCooldown = false; });
             onActivate.Activate(playerInventory.gameObject, duration);
+            GameEvents.RaisePlayerAbilityUsed(cooldown);
+            CoroutineManager.InvokeOnEnd(cooldown, () => { _onCooldown = false; });
         }
 
         public Sprite GetAbilityIcon()
