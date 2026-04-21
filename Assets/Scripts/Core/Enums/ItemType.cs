@@ -3,7 +3,7 @@ public enum ItemType
     any,
     weapon,
     consumable,
-    modification,
+    attachment,
     augment,
     kernel
 }

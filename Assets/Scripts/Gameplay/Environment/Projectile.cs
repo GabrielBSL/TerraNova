@@ -7,6 +7,9 @@ namespace TNova.Gameplay.Environment
     [RequireComponent(typeof(Rigidbody2D))]
     public class Projectile : MonoBehaviour
     {
+        [Header("Properties")]
+        [SerializeField] private ProjectileProperty property;
+
         [Header("Graphics")]
         [SerializeField] private LineRenderer projectileTrail;
         [SerializeField] [Range(1, 10)] private int trailNodes = 3;

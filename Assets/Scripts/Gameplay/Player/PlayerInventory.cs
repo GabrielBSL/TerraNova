@@ -16,6 +16,7 @@ namespace TNova.Gameplay.Player
         [SerializeField] private InputAction useConsumableAction;
         [SerializeField] private InputAction changeConsumableAction;
 
+        private List<Attachment> _attachments = new List<Attachment>();
         private List<Consumable> _consumables = new List<Consumable>();
         private List<Augment> _augments = new List<Augment>();
         private Consumable _currentConsumable;
@@ -108,6 +109,14 @@ namespace TNova.Gameplay.Player
         {
             _augments.Add(newAugment);
             newAugment.Apply(this);
+        }
+        #endregion
+
+        // Attachment related functions
+        #region Attachments
+        public void AddAttachment(Attachment newAttachment)
+        {
+            _attachments.Add(newAttachment);
         }
         #endregion
 

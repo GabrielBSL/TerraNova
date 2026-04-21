@@ -600,6 +600,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43b3e5c48168fa44e87172d6ed312509, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TNova.Gameplay::TNova.Gameplay.Environment.Projectile
+  property: 0
   projectileTrail: {fileID: 2132643960}
   trailNodes: 3
   projectileSprite: {fileID: 1530907961}
@@ -635,6 +636,97 @@ MonoBehaviour:
   layerMaskToInject:
     serializedVersion: 2
     m_Bits: 64
+--- !u!1001 &134706144
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1058939883}
+    m_Modifications:
+    - target: {fileID: 2365867022352354530, guid: 96802248167bf55429700f538d36409e, type: 3}
+      propertyPath: m_Name
+      value: Collectable (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2365867022352354530, guid: 96802248167bf55429700f538d36409e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8295659825848149697, guid: 96802248167bf55429700f538d36409e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 24.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 8295659825848149697, guid: 96802248167bf55429700f538d36409e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.79
+      objectReference: {fileID: 0}
+    - target: {fileID: 8295659825848149697, guid: 96802248167bf55429700f538d36409e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8295659825848149697, guid: 96802248167bf55429700f538d36409e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8295659825848149697, guid: 96802248167bf55429700f538d36409e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8295659825848149697, guid: 96802248167bf55429700f538d36409e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8295659825848149697, guid: 96802248167bf55429700f538d36409e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8295659825848149697, guid: 96802248167bf55429700f538d36409e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8295659825848149697, guid: 96802248167bf55429700f538d36409e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8295659825848149697, guid: 96802248167bf55429700f538d36409e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2365867022352354530, guid: 96802248167bf55429700f538d36409e, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: 134706147}
+  m_SourcePrefab: {fileID: 100100000, guid: 96802248167bf55429700f538d36409e, type: 3}
+--- !u!4 &134706145 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8295659825848149697, guid: 96802248167bf55429700f538d36409e, type: 3}
+  m_PrefabInstance: {fileID: 134706144}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &134706146 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2365867022352354530, guid: 96802248167bf55429700f538d36409e, type: 3}
+  m_PrefabInstance: {fileID: 134706144}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &134706147
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 134706146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0e45acfeff107844976ac11fc6e5f5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TNova.Test::TNova.Test.ItemInjector
+  searchByAttributes: 0
+  itemPool: 1
+  itemType: 1
+  rarity: 3
+  itemToInject: {fileID: 2984458273486286307, guid: b8a30ad1a5407c44092ea0517e0ac806, type: 3}
 --- !u!1 &154892674
 GameObject:
   m_ObjectHideFlags: 0
@@ -1738,6 +1830,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 577358466}
   m_CullTransparentMesh: 1
+--- !u!1 &579321420
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 579321421}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &579321421
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579321420}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 30.12778, y: 11.07805, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -2807,7 +2930,12 @@ MonoBehaviour:
   itemPool: 1
   itemType: 1
   rarity: 3
-  itemToInject: {fileID: 7627679450287709978, guid: 3db0634b0fee54048adb46f3ee7668cc, type: 3}
+  itemToInject: {fileID: 3630677865884632914, guid: 33c06ce289925a6489f5d221b4edb460, type: 3}
+--- !u!4 &870140841 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8295659825848149697, guid: 96802248167bf55429700f538d36409e, type: 3}
+  m_PrefabInstance: {fileID: 5419163772104517837}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &915012336
 GameObject:
   m_ObjectHideFlags: 0
@@ -3266,6 +3394,39 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0.000061035156}
   m_SizeDelta: {x: 0, y: 0.00035858}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1058939882
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1058939883}
+  m_Layer: 0
+  m_Name: Collectables
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1058939883
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1058939882}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 870140841}
+  - {fileID: 134706145}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1078949643
 GameObject:
   m_ObjectHideFlags: 0
@@ -4162,6 +4323,7 @@ GameObject:
   - component: {fileID: 1340873620}
   - component: {fileID: 1340873622}
   - component: {fileID: 1340873621}
+  - component: {fileID: 1340873623}
   m_Layer: 5
   m_Name: PauseButton
   m_TagString: Untagged
@@ -4226,6 +4388,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1340873619}
   m_CullTransparentMesh: 1
+--- !u!114 &1340873623
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1340873619}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 1340873621}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1372603357
 GameObject:
   m_ObjectHideFlags: 0
@@ -4605,8 +4811,8 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
-  m_VertexColorAlwaysGammaSpace: 0
-  m_AdditionalShaderChannelsFlag: 25
+  m_VertexColorAlwaysGammaSpace: 1
+  m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -4623,6 +4829,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5c3b97846ea81645bdae6425873c924, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TNova.UI.HUDManager
+  pauseButton: {fileID: 1340873623}
   playerHealthText: {fileID: 673917930}
   healthSlider: {fileID: 1157289009}
   playerGasText: {fileID: 1134149222}
@@ -6375,7 +6582,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1058939883}
     m_Modifications:
     - target: {fileID: 2365867022352354530, guid: 96802248167bf55429700f538d36409e, type: 3}
       propertyPath: m_Name
@@ -6403,15 +6610,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8295659825848149697, guid: 96802248167bf55429700f538d36409e, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 8295659825848149697, guid: 96802248167bf55429700f538d36409e, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 8295659825848149697, guid: 96802248167bf55429700f538d36409e, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 8295659825848149697, guid: 96802248167bf55429700f538d36409e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -6751,8 +6958,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5276923466731089537}
-  - component: {fileID: 7863738492554286660}
   - component: {fileID: 7863738492554286654}
+  - component: {fileID: 7863738492554286660}
   - component: {fileID: 7863738492554286652}
   - component: {fileID: 7863738492554286655}
   - component: {fileID: 7863738492554286651}
@@ -7212,6 +7419,15 @@ MonoBehaviour:
       m_Action: Fly
       m_Flags: 0
     m_Flags: 0
+  dashAction:
+    m_Name: Dash
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 6a89c500-fe80-478c-8532-d3ca3cdc932f
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
   maxHorizontalGroundSpeed: 25
   maxHorizontalAirSpeed: 20
   horizontalAcceleration: 10
@@ -7228,6 +7444,10 @@ MonoBehaviour:
   verticalGasRechargeDelay: 0.5
   verticalGasRechargeOnAir: 25
   verticalGasRechargeOnGround: 100
+  dashDelay: 1
+  dashInvunerabilityTime: 0.2
+  dashForce: 0
+  doubleTapDashTime: 0
   groundLayerMask:
     serializedVersion: 2
     m_Bits: 8
@@ -7631,6 +7851,7 @@ SceneRoots:
   - {fileID: 802909800}
   - {fileID: 1026767183}
   - {fileID: 1488669897}
+  - {fileID: 579321421}
   - {fileID: 60757137}
   - {fileID: 206727219}
   - {fileID: 1078956380}
@@ -7639,4 +7860,4 @@ SceneRoots:
   - {fileID: 5276923466731089537}
   - {fileID: 685085760}
   - {fileID: 103232467}
-  - {fileID: 5419163772104517837}
+  - {fileID: 1058939883}

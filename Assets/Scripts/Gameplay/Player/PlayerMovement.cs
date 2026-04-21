@@ -4,10 +4,12 @@ using TNova.Core.Drawing;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using TNova.Core.Coroutines;
 
 namespace TNova.Gameplay.Player
 {
     [RequireComponent(typeof(Rigidbody2D))]
+    [RequireComponent(typeof(PlayerFocusHandler))]
     public class PlayerMovement : MonoBehaviour
     {
         private PlayerFocusHandler _focusHandler;
@@ -15,6 +17,7 @@ namespace TNova.Gameplay.Player
         [Header("Input Actions")]
         [SerializeField] private InputAction moveAction;
         [SerializeField] private InputAction flyAction;
+        [SerializeField] private InputAction dashAction;
 
         [Header("Horizontal")]
         [SerializeField] private float maxHorizontalGroundSpeed = 25;
@@ -38,6 +41,12 @@ namespace TNova.Gameplay.Player
         [SerializeField] private float verticalGasRechargeOnAir = 25;
         [SerializeField] private float verticalGasRechargeOnGround = 100;
 
+        [Header("Dashes")]
+        [SerializeField] private float dashDelay;
+        [SerializeField] private float dashInvunerabilityTime;
+        [SerializeField] private float dashForce;
+        [SerializeField] private float doubleTapDashTime;
+
         [Header("Ground Detection")]
         [SerializeField] private LayerMask groundLayerMask;
         [SerializeField] private Vector2 groundDetectionSize = Vector2.one;
@@ -57,6 +66,11 @@ namespace TNova.Gameplay.Player
         private bool _flyButtonPressed;
         private bool _onGround;
 
+        //Dash values
+        private bool _onDashDelay;
+        private bool _onDoupleTapUpperDash;
+
+        //bonus multipliers
         private float _bonusHorizontalSpeedMultiplier = 1;
         private float _bonusVerticalGasConsumptionMultiplier = 1;
 
@@ -69,6 +83,7 @@ namespace TNova.Gameplay.Player
             moveAction.canceled += _ => { _horizontalInputValue = 0; };
             flyAction.performed += _ => ReadFlyInput(true);
             flyAction.canceled += _ => ReadFlyInput(false);
+            dashAction.performed += _ => ReadDashInput();
 
             _currentVerticalGas = verticalGasMax;
             gasSlider.maxValue = verticalGasMax;
@@ -79,11 +94,13 @@ namespace TNova.Gameplay.Player
         {
             moveAction.Enable();
             flyAction.Enable();
+            dashAction.Enable();
         }
         private void OnDisable()
         {
             moveAction.Disable();
             flyAction.Disable();
+            dashAction.Disable();
         }
 
         private void Start()
@@ -140,6 +157,17 @@ namespace TNova.Gameplay.Player
 
             //Caps the falling speed of the player, "* -1" as added to make it easier to read
             _rb2d.linearVelocityY = MathF.Max(_rb2d.linearVelocityY, maxDescendingSpeed * -1);
+        }
+
+        private void PerformDash(Vector2 dashDirection)
+        {
+            if (_onDashDelay)
+            {
+                return;
+            }
+
+            _onDashDelay = true;
+            CoroutineManager.InvokeOnEnd(dashDelay, () => { _onDashDelay = false; });
         }
 
         private void SetCurrentVerticalGas()
@@ -211,12 +239,27 @@ namespace TNova.Gameplay.Player
             {
                 _verticalGasDelayTimer = 0;
             }
-
             //Apply a impulse if player is on ground
             if(_onGround)
             {
                 _rb2d.AddForce(Vector2.up * verticalImpulseFromGround, ForceMode2D.Impulse);
             }
+
+            if (_onDoupleTapUpperDash)
+            {
+                PerformDash(Vector2.up);
+                _onDoupleTapUpperDash = false;
+            }
+            else
+            {
+                _onDoupleTapUpperDash = true;
+                CoroutineManager.InvokeOnEnd(doubleTapDashTime, () => { _onDoupleTapUpperDash = false; });
+            }
+        }
+
+        private void ReadDashInput()
+        {
+
         }
 
         public void AddHorizontalMultiplier(float amount)

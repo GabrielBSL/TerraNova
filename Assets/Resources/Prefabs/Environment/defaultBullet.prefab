@@ -139,9 +139,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43b3e5c48168fa44e87172d6ed312509, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TNova.Environment.Bullet
-  validLayerMasks:
-    serializedVersion: 2
-    m_Bits: 648
+  property: 0
+  energyToFire: 1
   projectileTrail: {fileID: 4396907977299661981}
   trailNodes: 10
   projectileSprite: {fileID: 1878128090921234359}

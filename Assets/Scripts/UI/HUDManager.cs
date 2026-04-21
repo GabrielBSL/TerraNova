@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using TMPro;
 using TNova.Core.Coroutines;
 using TNova.Core.Effects;
@@ -11,6 +10,9 @@ namespace TNova.UI
 {
     public class HUDManager : MonoBehaviour
     {
+        [Header("Buttons")]
+        [SerializeField] private Button pauseButton;
+
         [Header("Player Info")]
         [SerializeField] private TextMeshProUGUI playerHealthText;
         [SerializeField] private Slider healthSlider;
@@ -39,6 +41,11 @@ namespace TNova.UI
         private readonly float _crosshairHealthMaxFill = .5f;
         private readonly float _crosshairGasMaxFill = .25f;
         private readonly float _crosshairMagazineMaxFill = .25f;
+
+        private void Awake()
+        {
+            pauseButton.onClick.AddListener(ReceivePauseGameButtonRequest);
+        }
 
         private void OnEnable()
         {
@@ -83,6 +90,11 @@ namespace TNova.UI
         private void SetCrosshairPosition()
         {
             crosshairImage.rectTransform.position = Mouse.current.position.ReadValue();
+        }
+
+        private void ReceivePauseGameButtonRequest()
+        {
+            GameEvents.RaisePauseRequest();
         }
 
         //---------------------------------

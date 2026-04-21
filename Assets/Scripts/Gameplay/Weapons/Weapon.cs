@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TNova.Gameplay.Environment;
 using TNova.Gameplay.Player;
 using UnityEngine;
@@ -13,6 +14,7 @@ namespace TNova.Gameplay.Weapons
 
         [Header("General")]
         [SerializeField] protected bool autoReloadWhenDepleted = true;
+        [SerializeField] protected bool maxAttachmentAmount = 3;
 
         [Header("Graphics")]
         [SerializeField] protected Sprite crosshair;
@@ -20,6 +22,8 @@ namespace TNova.Gameplay.Weapons
         protected bool isEngaged = false;
         protected bool isReloading = false;
         protected bool toConsumeWeapon = true;
+
+        protected List<Attachment> attachments;
 
         public bool HandlerFacingRight { get; set; } = true;
 
@@ -31,7 +35,6 @@ namespace TNova.Gameplay.Weapons
         public void SetWeaponConsumption(bool toConsume)
         {
             toConsumeWeapon = toConsume;
-
         }
 
         public override void GetAddedToPlayer(PlayerInteractionHandler player)

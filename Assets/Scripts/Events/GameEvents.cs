@@ -6,6 +6,9 @@ namespace TNova.Events
 {
     public class GameEvents : MonoBehaviour
     {
+        //Gameplay related events
+        public static event Action OnPauseRequested;
+
         //Player related events
         public static event Action<float> OnPlayerMaxHealthChanged;
         public static event Action<float> OnPlayerHealthChanged;
@@ -21,6 +24,9 @@ namespace TNova.Events
         public static event Action<Sprite, Sprite, int, int> OnWeaponActivated;
         public static event Action<int> OnWeaponMagazineChanged;
         public static event Action<float> OnWeaponReloadPercentage;
+
+        //Gameplay related invokes
+        public static void RaisePauseRequest() => OnPauseRequested?.Invoke();
 
         //Player related invokes
         public static void RaisePlayerMaxHealthChanged(float maxHealth) => OnPlayerMaxHealthChanged?.Invoke(maxHealth);

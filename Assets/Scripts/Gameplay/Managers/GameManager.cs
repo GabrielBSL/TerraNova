@@ -1,19 +1,22 @@
+using TNova.Events;
 using UnityEngine;
 
 namespace TNova.Gameplay.Managers
 {
     public class GameManager : MonoBehaviour
     {
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start()
+        private void OnEnable()
         {
-
+            GameEvents.OnPauseRequested += ReceivePauseRequest;
+        }
+        private void OnDisable()
+        {
+            GameEvents.OnPauseRequested -= ReceivePauseRequest;
         }
 
-        // Update is called once per frame
-        void Update()
+        public void ReceivePauseRequest()
         {
-
+            Time.timeScale = 0;
         }
     }
 }
